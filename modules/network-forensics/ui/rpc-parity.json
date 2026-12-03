@@ -1,0 +1,1445 @@
+{
+  "version": "0.3.6-alpha.1",
+  "referenceExeSha256": "73374b9da4e4df1e691580f92e9ae8623e4bec2cc5c00afe7d1c333a457b0ecf",
+  "note": "116 项接口逐条映射，不是 116 项全部完成；已接入有边界也不代表原机行为完全一致。",
+  "items": [
+    {
+      "rpc": "internal.AndroidWebInspector.GetWebInspectorList",
+      "feature": "列出设备上的可检查网页/WebView",
+      "reference": "readable/app.e06e00e9.js:6",
+      "status": "部分接入",
+      "implementation": [
+        "engine/inspector.py",
+        "engine/devices.py",
+        "ui/inspector-workbench.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "已有 ADB/CDP 通道与基础面板；原远端 Chromium DevTools 完整前端尚未迁入。服务由包迹模块生命周期管理。"
+    },
+    {
+      "rpc": "internal.AndroidWebInspector.StartGin",
+      "feature": "启动本地调试 HTTP/WebSocket 中转",
+      "reference": "readable/app.e06e00e9.js:10",
+      "status": "部分接入",
+      "implementation": [
+        "engine/inspector.py",
+        "engine/devices.py",
+        "ui/inspector-workbench.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "已有 ADB/CDP 通道与基础面板；原远端 Chromium DevTools 完整前端尚未迁入。服务由包迹模块生命周期管理。"
+    },
+    {
+      "rpc": "internal.AndroidWebInspector.StartWebInspectorServer",
+      "feature": "启动设备端 Inspector 通道",
+      "reference": "readable/app.e06e00e9.js:14",
+      "status": "部分接入",
+      "implementation": [
+        "engine/inspector.py",
+        "engine/devices.py",
+        "ui/inspector-workbench.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "已有 ADB/CDP 通道与基础面板；原远端 Chromium DevTools 完整前端尚未迁入。服务由包迹模块生命周期管理。"
+    },
+    {
+      "rpc": "internal.AndroidWebInspector.StopGin",
+      "feature": "停止本地调试中转",
+      "reference": "readable/app.e06e00e9.js:18",
+      "status": "部分接入",
+      "implementation": [
+        "engine/inspector.py",
+        "engine/devices.py",
+        "ui/inspector-workbench.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "已有 ADB/CDP 通道与基础面板；原远端 Chromium DevTools 完整前端尚未迁入。服务由包迹模块生命周期管理。"
+    },
+    {
+      "rpc": "internal.AndroidWebInspector.StopWebInspectorServer",
+      "feature": "停止 Inspector 通道",
+      "reference": "readable/app.e06e00e9.js:22",
+      "status": "部分接入",
+      "implementation": [
+        "engine/inspector.py",
+        "engine/devices.py",
+        "ui/inspector-workbench.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "已有 ADB/CDP 通道与基础面板；原远端 Chromium DevTools 完整前端尚未迁入。服务由包迹模块生命周期管理。"
+    },
+    {
+      "rpc": "internal.AdbApi.InstallAndroidCa",
+      "feature": "Android CA 安装接入",
+      "reference": "readable/app.e06e00e9.js:47",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/adb_connection.py",
+        "engine/mobile_certificate.py",
+        "ui/phone-onboarding.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "复用可用 ADB，否则启动本模块服务；手机信任/安装确认由系统决定。原常驻监听改为操作时刷新。"
+    },
+    {
+      "rpc": "internal.AdbApi.ListDevices",
+      "feature": "列出设备",
+      "reference": "readable/app.e06e00e9.js:51",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/adb_connection.py",
+        "engine/mobile_certificate.py",
+        "ui/phone-onboarding.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "复用可用 ADB，否则启动本模块服务；手机信任/安装确认由系统决定。原常驻监听改为操作时刷新。"
+    },
+    {
+      "rpc": "internal.AdbApi.SelectBySerial",
+      "feature": "按 Android 序列号选择设备",
+      "reference": "readable/app.e06e00e9.js:55",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/adb_connection.py",
+        "engine/mobile_certificate.py",
+        "ui/phone-onboarding.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "复用可用 ADB，否则启动本模块服务；手机信任/安装确认由系统决定。原常驻监听改为操作时刷新。"
+    },
+    {
+      "rpc": "internal.AdbApi.StartAdbDemon",
+      "feature": "初始化/启动 ADB 服务",
+      "reference": "readable/app.e06e00e9.js:59",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/adb_connection.py",
+        "engine/mobile_certificate.py",
+        "ui/phone-onboarding.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "复用可用 ADB，否则启动本模块服务；手机信任/安装确认由系统决定。原常驻监听改为操作时刷新。"
+    },
+    {
+      "rpc": "internal.AdbApi.StartAndroidDeviceListener",
+      "feature": "监听 Android 连接变化",
+      "reference": "readable/app.e06e00e9.js:63",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/device_watch.py",
+        "ui/device-watch.js"
+      ],
+      "verification": "真实本地 ADB 帧协议测试；USBMux SDK 边界、初始批次、插拔、授权变化、断线与清理测试；UI 自动更新测试",
+      "difference": "独立监听 ADB track-devices-l / USBMux Listen；服务断开后自动重连。不重置共享 ADB，不自动配对手机；未逐型号验收。"
+    },
+    {
+      "rpc": "internal.AdbApi.StartAndroidHttpsListener",
+      "feature": "启动 Android HTTPS 相关监听",
+      "reference": "readable/app.e06e00e9.js:67",
+      "status": "未接入",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "原保留接口未独立对应，现有代理/CA 不抵消此缺口。"
+    },
+    {
+      "rpc": "internal.ApiClient.ActivateApp",
+      "feature": "使用激活信息激活客户端",
+      "reference": "readable/app.e06e00e9.js:80",
+      "status": "按需求排除",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "去掉原商业账号/激活/版本推广及遥测。"
+    },
+    {
+      "rpc": "internal.ApiClient.GetVersionInfo",
+      "feature": "获取远端版本/公告信息",
+      "reference": "readable/app.e06e00e9.js:84",
+      "status": "按需求排除",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "去掉原商业账号/激活/版本推广及遥测。"
+    },
+    {
+      "rpc": "internal.ApiClient.LogEvent",
+      "feature": "记录功能使用事件",
+      "reference": "readable/app.e06e00e9.js:88",
+      "status": "按需求排除",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "去掉原商业账号/激活/版本推广及遥测。"
+    },
+    {
+      "rpc": "internal.ApiClient.LoginAccount",
+      "feature": "登录或注册账号（参数区分）",
+      "reference": "readable/app.e06e00e9.js:92",
+      "status": "按需求排除",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "去掉原商业账号/激活/版本推广及遥测。"
+    },
+    {
+      "rpc": "internal.ApiClient.LogoutAccount",
+      "feature": "注销账号",
+      "reference": "readable/app.e06e00e9.js:96",
+      "status": "按需求排除",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "去掉原商业账号/激活/版本推广及遥测。"
+    },
+    {
+      "rpc": "internal.ApiClient.ResetPassword",
+      "feature": "提交密码重置请求",
+      "reference": "readable/app.e06e00e9.js:100",
+      "status": "按需求排除",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "去掉原商业账号/激活/版本推广及遥测。"
+    },
+    {
+      "rpc": "internal.ApiClient.SetLanguage",
+      "feature": "保存界面语言",
+      "reference": "readable/app.e06e00e9.js:104",
+      "status": "未接入",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "包迹目前中文，未提供全模块英文切换。"
+    },
+    {
+      "rpc": "internal.AppPlugin.DeleteCaptureSocket",
+      "feature": "删除指定 Hook 数据记录",
+      "reference": "readable/app.e06e00e9.js:124",
+      "status": "保留设计差异",
+      "implementation": [
+        "engine/storage.py",
+        "ui/workbench.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "筛除展示记录时保留原始证据；整项删除另行确认。"
+    },
+    {
+      "rpc": "internal.AppPlugin.EnableIosInspector",
+      "feature": "启用 iOS 检查器相关通道",
+      "reference": "readable/app.e06e00e9.js:128",
+      "status": "未接入",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "原额外控制接口未独立对应；普通 WebKit 与 TLS 明文采集不能视为等价。"
+    },
+    {
+      "rpc": "internal.AppPlugin.ListInjectDevices",
+      "feature": "列出 Frida 可用设备",
+      "reference": "readable/app.e06e00e9.js:132",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/capture.py",
+        "engine/tls_agent.js",
+        "engine/devices.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过；手机边界仍为模拟",
+      "difference": "原 Frida ABI 不能逐字复制；OpenSSL 自有进程实测，Rustls/静态 TLS/自定义加密不通用覆盖。"
+    },
+    {
+      "rpc": "internal.AppPlugin.ListProcessDetail",
+      "feature": "列出目标设备进程详情",
+      "reference": "readable/app.e06e00e9.js:136",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/capture.py",
+        "engine/tls_agent.js",
+        "engine/devices.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过；手机边界仍为模拟",
+      "difference": "原 Frida ABI 不能逐字复制；OpenSSL 自有进程实测，Rustls/静态 TLS/自定义加密不通用覆盖。"
+    },
+    {
+      "rpc": "internal.AppPlugin.SaveCaptureSocket",
+      "feature": "将 Hook 数据写入选定 JSON 文件",
+      "reference": "readable/app.e06e00e9.js:140",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/capture.py",
+        "engine/tls_agent.js",
+        "engine/devices.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过；手机边界仍为模拟",
+      "difference": "原 Frida ABI 不能逐字复制；OpenSSL 自有进程实测，Rustls/静态 TLS/自定义加密不通用覆盖。"
+    },
+    {
+      "rpc": "internal.AppPlugin.SelectDeviceById",
+      "feature": "按设备 ID 选择当前设备",
+      "reference": "readable/app.e06e00e9.js:144",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/capture.py",
+        "engine/tls_agent.js",
+        "engine/devices.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过；手机边界仍为模拟",
+      "difference": "原 Frida ABI 不能逐字复制；OpenSSL 自有进程实测，Rustls/静态 TLS/自定义加密不通用覆盖。"
+    },
+    {
+      "rpc": "internal.AppPlugin.StartCaptureSocket",
+      "feature": "启动指定设备/进程 Hook 采集",
+      "reference": "readable/app.e06e00e9.js:148",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/capture.py",
+        "engine/tls_agent.js",
+        "engine/devices.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过；手机边界仍为模拟",
+      "difference": "原 Frida ABI 不能逐字复制；OpenSSL 自有进程实测，Rustls/静态 TLS/自定义加密不通用覆盖。"
+    },
+    {
+      "rpc": "internal.AppPlugin.StopFrontmostSslPin",
+      "feature": "前台应用 SSL Pin 相关控制（现行调用点未见）",
+      "reference": "readable/app.e06e00e9.js:152",
+      "status": "未接入",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "原额外控制接口未独立对应；普通 WebKit 与 TLS 明文采集不能视为等价。"
+    },
+    {
+      "rpc": "internal.AppPlugin.StopSslPin",
+      "feature": "指定应用 SSL Pin 相关控制（现行调用点未见）",
+      "reference": "readable/app.e06e00e9.js:156",
+      "status": "未接入",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "原额外控制接口未独立对应；普通 WebKit 与 TLS 明文采集不能视为等价。"
+    },
+    {
+      "rpc": "internal.AppPlugin.StopStartCaptureSocket",
+      "feature": "停止 Hook 采集",
+      "reference": "readable/app.e06e00e9.js:160",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/capture.py",
+        "engine/tls_agent.js",
+        "engine/devices.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过；手机边界仍为模拟",
+      "difference": "原 Frida ABI 不能逐字复制；OpenSSL 自有进程实测，Rustls/静态 TLS/自定义加密不通用覆盖。"
+    },
+    {
+      "rpc": "internal.App.CheckDirve",
+      "feature": "检测设备驱动环境",
+      "reference": "readable/app.e06e00e9.js:183",
+      "status": "部分接入",
+      "implementation": [
+        "engine/ios_setup.py"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "检查 Apple 服务与配对状态；不自动安装 Apple 驱动。"
+    },
+    {
+      "rpc": "internal.App.ExportFile",
+      "feature": "导出文本或编码后的正文",
+      "reference": "readable/app.e06e00e9.js:187",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/main.py",
+        "engine/storage.py",
+        "ui/app.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "使用包迹下载桥和任务导出目录，不复用原任意路径写入接口。"
+    },
+    {
+      "rpc": "internal.App.ExportFileForString",
+      "feature": "导出字符串内容",
+      "reference": "readable/app.e06e00e9.js:191",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/main.py",
+        "engine/storage.py",
+        "ui/app.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "使用包迹下载桥和任务导出目录，不复用原任意路径写入接口。"
+    },
+    {
+      "rpc": "internal.App.GetDropFile",
+      "feature": "取得拖入文件信息",
+      "reference": "readable/app.e06e00e9.js:195",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "ui/device-file-queue.js",
+        "engine/main.py"
+      ],
+      "verification": "实际模块文件上传；UI 多文件拖入、顺序执行、失败暂停、显式重试不重复成功项；手机写入为模拟边界",
+      "difference": "通过 WebView2 文件选择/拖入 File 内容进入本模块队列，不向网页暴露任意本机路径。每批 32 文件、单个 256 MiB、总计 1 GiB；更改设备/操作/目标需重新选文件。"
+    },
+    {
+      "rpc": "internal.App.GettingMonitorPath",
+      "feature": "读取监控数据目录",
+      "reference": "readable/app.e06e00e9.js:199",
+      "status": "未接入",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "当前只有模块工作空间；三类独立默认目录配置未对应。"
+    },
+    {
+      "rpc": "internal.App.GettingPcapPath",
+      "feature": "读取包数据目录",
+      "reference": "readable/app.e06e00e9.js:203",
+      "status": "未接入",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "当前只有模块工作空间；三类独立默认目录配置未对应。"
+    },
+    {
+      "rpc": "internal.App.GettingScreenshotPath",
+      "feature": "读取截图目录",
+      "reference": "readable/app.e06e00e9.js:207",
+      "status": "未接入",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "当前只有模块工作空间；三类独立默认目录配置未对应。"
+    },
+    {
+      "rpc": "internal.App.OpenDirectoryDialog",
+      "feature": "选择目录",
+      "reference": "readable/app.e06e00e9.js:211",
+      "status": "部分接入",
+      "implementation": [
+        "engine/main.py"
+      ],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "现有任务目录打开，不提供原独立默认目录选择。"
+    },
+    {
+      "rpc": "internal.App.OpenFileDialog",
+      "feature": "选择单个文件",
+      "reference": "readable/app.e06e00e9.js:215",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "ui/enhancements.js",
+        "engine/main.py"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "系统文件选择后上传到模块，返回上传 ID；不向网页暴露任意本机路径。"
+    },
+    {
+      "rpc": "internal.App.OpenFileExplorer",
+      "feature": "打开资源管理器目录",
+      "reference": "readable/app.e06e00e9.js:219",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/main.py",
+        "ui/workbench.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "限定本模块任务目录。"
+    },
+    {
+      "rpc": "internal.App.OpenMultipleFilesDialog",
+      "feature": "选择多个文件",
+      "reference": "readable/app.e06e00e9.js:223",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "ui/device-file-queue.js",
+        "engine/main.py"
+      ],
+      "verification": "实际模块文件上传；UI 多文件拖入、顺序执行、失败暂停、显式重试不重复成功项；手机写入为模拟边界",
+      "difference": "通过 WebView2 文件选择/拖入 File 内容进入本模块队列，不向网页暴露任意本机路径。每批 32 文件、单个 256 MiB、总计 1 GiB；更改设备/操作/目标需重新选文件。"
+    },
+    {
+      "rpc": "internal.App.SaveBinFile",
+      "feature": "保存原始二进制内容",
+      "reference": "readable/app.e06e00e9.js:227",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/main.py",
+        "engine/storage.py",
+        "ui/app.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "使用包迹下载桥和任务导出目录，不复用原任意路径写入接口。"
+    },
+    {
+      "rpc": "internal.App.SaveFile",
+      "feature": "弹出保存文件对话框",
+      "reference": "readable/app.e06e00e9.js:231",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/main.py",
+        "engine/storage.py",
+        "ui/app.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "使用包迹下载桥和任务导出目录，不复用原任意路径写入接口。"
+    },
+    {
+      "rpc": "internal.App.SettingMonitorPath",
+      "feature": "设置监控数据目录",
+      "reference": "readable/app.e06e00e9.js:235",
+      "status": "未接入",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "当前只有模块工作空间；三类独立默认目录配置未对应。"
+    },
+    {
+      "rpc": "internal.App.SettingPcapPath",
+      "feature": "设置包数据目录",
+      "reference": "readable/app.e06e00e9.js:239",
+      "status": "未接入",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "当前只有模块工作空间；三类独立默认目录配置未对应。"
+    },
+    {
+      "rpc": "internal.App.SettingScreenshotPath",
+      "feature": "设置截图目录",
+      "reference": "readable/app.e06e00e9.js:243",
+      "status": "未接入",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "当前只有模块工作空间；三类独立默认目录配置未对应。"
+    },
+    {
+      "rpc": "internal.App.WriteClipboard",
+      "feature": "写入剪贴板",
+      "reference": "readable/app.e06e00e9.js:247",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "ui/workbench.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "复制当前选中内容。"
+    },
+    {
+      "rpc": "internal.DeviceFile.CrashReportCollect",
+      "feature": "收集设备崩溃报告",
+      "reference": "readable/app.e06e00e9.js:314",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 crash-collect；写入核对目标，结果/错误单独留档。CrashReportCollect 整理手机待处理报告，保存是独立操作。"
+    },
+    {
+      "rpc": "internal.DeviceFile.CrashReportList",
+      "feature": "列出设备崩溃报告",
+      "reference": "readable/app.e06e00e9.js:318",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 crashes；写入核对目标，结果/错误单独留档。CrashReportCollect 整理手机待处理报告，保存是独立操作。"
+    },
+    {
+      "rpc": "internal.DeviceFile.CrashReportRemove",
+      "feature": "删除设备崩溃报告",
+      "reference": "readable/app.e06e00e9.js:322",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 crash-remove；写入核对目标，结果/错误单独留档。CrashReportCollect 整理手机待处理报告，保存是独立操作。"
+    },
+    {
+      "rpc": "internal.DeviceFile.CrashReportSave",
+      "feature": "保存崩溃报告到本机",
+      "reference": "readable/app.e06e00e9.js:326",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 crash-read；写入核对目标，结果/错误单独留档。CrashReportCollect 整理手机待处理报告，保存是独立操作。"
+    },
+    {
+      "rpc": "internal.DeviceFile.FileToMobile",
+      "feature": "上传文件到手机",
+      "reference": "readable/app.e06e00e9.js:330",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 file-write；写入核对目标，结果/错误单独留档。CrashReportCollect 整理手机待处理报告，保存是独立操作。"
+    },
+    {
+      "rpc": "internal.DeviceFile.FileToPC",
+      "feature": "下载手机文件到电脑",
+      "reference": "readable/app.e06e00e9.js:334",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 file-read；写入核对目标，结果/错误单独留档。CrashReportCollect 整理手机待处理报告，保存是独立操作。"
+    },
+    {
+      "rpc": "internal.DeviceFile.ListDir",
+      "feature": "列出目录",
+      "reference": "readable/app.e06e00e9.js:338",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 files；写入核对目标，结果/错误单独留档。CrashReportCollect 整理手机待处理报告，保存是独立操作。"
+    },
+    {
+      "rpc": "internal.DeviceFile.ListDirAfc",
+      "feature": "经 AFC 列出目录",
+      "reference": "readable/app.e06e00e9.js:342",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 files；写入核对目标，结果/错误单独留档。CrashReportCollect 整理手机待处理报告，保存是独立操作。"
+    },
+    {
+      "rpc": "internal.DeviceFile.MakeDir",
+      "feature": "创建设备目录",
+      "reference": "readable/app.e06e00e9.js:346",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 mkdir；写入核对目标，结果/错误单独留档。CrashReportCollect 整理手机待处理报告，保存是独立操作。"
+    },
+    {
+      "rpc": "internal.DeviceFile.Remove",
+      "feature": "删除设备文件或路径",
+      "reference": "readable/app.e06e00e9.js:350",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 file-remove；删除为单文件/空目录，未提供递归删除整目录。报告文本预览 1 MiB，原文件读取上限 64 MiB。"
+    },
+    {
+      "rpc": "internal.DeviceFile.RemoveEmptyDir",
+      "feature": "删除设备空目录",
+      "reference": "readable/app.e06e00e9.js:354",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 rmdir；写入核对目标，结果/错误单独留档。CrashReportCollect 整理手机待处理报告，保存是独立操作。"
+    },
+    {
+      "rpc": "internal.DeviceFile.ReportFileView",
+      "feature": "查看报告文件内容",
+      "reference": "readable/app.e06e00e9.js:358",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 crash-view；删除为单文件/空目录，未提供递归删除整目录。报告文本预览 1 MiB，原文件读取上限 64 MiB。"
+    },
+    {
+      "rpc": "internal.DeviceApp.HouseArrestCopyToPC",
+      "feature": "经 HouseArrest 拷贝 App 沙盒文件到电脑",
+      "reference": "readable/app.e06e00e9.js:362",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 app-read；HouseArrest 为获准 Documents 范围；候选列表依据设备文件共享/开发签名信息。启动/终止按选定 Bundle ID 解析进程，不覆盖系统权限。"
+    },
+    {
+      "rpc": "internal.DeviceApp.HouseArrestCopyToPhone",
+      "feature": "经 HouseArrest 拷贝文件到 App 沙盒",
+      "reference": "readable/app.e06e00e9.js:366",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 app-write；HouseArrest 为获准 Documents 范围；候选列表依据设备文件共享/开发签名信息。启动/终止按选定 Bundle ID 解析进程，不覆盖系统权限。"
+    },
+    {
+      "rpc": "internal.DeviceApp.HouseArrestList",
+      "feature": "列出可访问 App 沙盒内容",
+      "reference": "readable/app.e06e00e9.js:370",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 app-files；HouseArrest 为获准 Documents 范围；候选列表依据设备文件共享/开发签名信息。启动/终止按选定 Bundle ID 解析进程，不覆盖系统权限。"
+    },
+    {
+      "rpc": "internal.DeviceApp.HouseArrestListApp",
+      "feature": "列出沙盒访问候选 App",
+      "reference": "readable/app.e06e00e9.js:374",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 sandbox-apps；HouseArrest 为获准 Documents 范围；候选列表依据设备文件共享/开发签名信息。启动/终止按选定 Bundle ID 解析进程，不覆盖系统权限。"
+    },
+    {
+      "rpc": "internal.DeviceApp.HouseArrestRemove",
+      "feature": "删除可访问沙盒内文件",
+      "reference": "readable/app.e06e00e9.js:378",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 app-remove；HouseArrest 为获准 Documents 范围；候选列表依据设备文件共享/开发签名信息。启动/终止按选定 Bundle ID 解析进程，不覆盖系统权限。"
+    },
+    {
+      "rpc": "internal.DeviceApp.InstallApp",
+      "feature": "安装 App",
+      "reference": "readable/app.e06e00e9.js:382",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 install；HouseArrest 为获准 Documents 范围；候选列表依据设备文件共享/开发签名信息。启动/终止按选定 Bundle ID 解析进程，不覆盖系统权限。"
+    },
+    {
+      "rpc": "internal.DeviceApp.KillApp",
+      "feature": "终止 App 进程",
+      "reference": "readable/app.e06e00e9.js:386",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 app-kill；HouseArrest 为获准 Documents 范围；候选列表依据设备文件共享/开发签名信息。启动/终止按选定 Bundle ID 解析进程，不覆盖系统权限。"
+    },
+    {
+      "rpc": "internal.DeviceApp.LaunchApp",
+      "feature": "启动 App",
+      "reference": "readable/app.e06e00e9.js:390",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 app-launch；HouseArrest 为获准 Documents 范围；候选列表依据设备文件共享/开发签名信息。启动/终止按选定 Bundle ID 解析进程，不覆盖系统权限。"
+    },
+    {
+      "rpc": "internal.DeviceApp.ListApp",
+      "feature": "列出设备 App",
+      "reference": "readable/app.e06e00e9.js:394",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 apps；HouseArrest 为获准 Documents 范围；候选列表依据设备文件共享/开发签名信息。启动/终止按选定 Bundle ID 解析进程，不覆盖系统权限。"
+    },
+    {
+      "rpc": "internal.DeviceApp.ListProcessDetail",
+      "feature": "列出目标设备进程详情",
+      "reference": "readable/app.e06e00e9.js:398",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 pids；HouseArrest 为获准 Documents 范围；候选列表依据设备文件共享/开发签名信息。启动/终止按选定 Bundle ID 解析进程，不覆盖系统权限。"
+    },
+    {
+      "rpc": "internal.DeviceApp.UninstallApp",
+      "feature": "卸载 App",
+      "reference": "readable/app.e06e00e9.js:402",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/enhancements.js",
+        "ui/device-results.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 uninstall；HouseArrest 为获准 Documents 范围；候选列表依据设备文件共享/开发签名信息。启动/终止按选定 Bundle ID 解析进程，不覆盖系统权限。"
+    },
+    {
+      "rpc": "internal.DeviceSystem.CheckDevMode",
+      "feature": "检查开发者模式状态",
+      "reference": "readable/app.e06e00e9.js:437",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "engine/ios_setup.py",
+        "ui/enhancements.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 developer；无线设置读回检查；系统确认/重启/镜像可用性仍由手机决定。"
+    },
+    {
+      "rpc": "internal.DeviceSystem.EnableDevMode",
+      "feature": "请求启用开发者模式",
+      "reference": "readable/app.e06e00e9.js:441",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "engine/ios_setup.py",
+        "ui/enhancements.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 developer-enable；无线设置读回检查；系统确认/重启/镜像可用性仍由手机决定。"
+    },
+    {
+      "rpc": "internal.DeviceSystem.GetMountedImages",
+      "feature": "列出挂载的开发者镜像",
+      "reference": "readable/app.e06e00e9.js:445",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "engine/ios_setup.py",
+        "ui/enhancements.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 developer；无线设置读回检查；系统确认/重启/镜像可用性仍由手机决定。"
+    },
+    {
+      "rpc": "internal.DeviceSystem.MountedImages",
+      "feature": "挂载开发者镜像",
+      "reference": "readable/app.e06e00e9.js:449",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "engine/ios_setup.py",
+        "ui/enhancements.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 mount；无线设置读回检查；系统确认/重启/镜像可用性仍由手机决定。"
+    },
+    {
+      "rpc": "internal.DeviceSystem.Reboot",
+      "feature": "重启设备",
+      "reference": "readable/app.e06e00e9.js:453",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "engine/ios_setup.py",
+        "ui/enhancements.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 reboot；无线设置读回检查；系统确认/重启/镜像可用性仍由手机决定。"
+    },
+    {
+      "rpc": "internal.DeviceSystem.SetDeviceName",
+      "feature": "设置设备名称",
+      "reference": "readable/app.e06e00e9.js:457",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "engine/ios_setup.py",
+        "ui/enhancements.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 rename；无线设置读回检查；系统确认/重启/镜像可用性仍由手机决定。"
+    },
+    {
+      "rpc": "internal.DeviceSystem.WirelessGetting",
+      "feature": "查询无线连接配置",
+      "reference": "readable/app.e06e00e9.js:461",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "engine/ios_setup.py",
+        "ui/enhancements.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 wireless-status；无线设置读回检查；系统确认/重启/镜像可用性仍由手机决定。"
+    },
+    {
+      "rpc": "internal.DeviceSystem.WirelessSetting",
+      "feature": "设置无线连接配置",
+      "reference": "readable/app.e06e00e9.js:465",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "engine/ios_setup.py",
+        "ui/enhancements.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "对应 wireless-on/off；无线设置读回检查；系统确认/重启/镜像可用性仍由手机决定。"
+    },
+    {
+      "rpc": "internal.PcFile.DeleteScreenshot",
+      "feature": "删除本机截图文件",
+      "reference": "readable/app.e06e00e9.js:481",
+      "status": "未接入",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "网络模块原独立截图目录整理流程尚未对应。"
+    },
+    {
+      "rpc": "internal.PcFile.ListPCDir",
+      "feature": "列出本机截图目录",
+      "reference": "readable/app.e06e00e9.js:485",
+      "status": "未接入",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "网络模块原独立截图目录整理流程尚未对应。"
+    },
+    {
+      "rpc": "internal.PcFile.RenameScreenshot",
+      "feature": "重命名本机截图文件",
+      "reference": "readable/app.e06e00e9.js:489",
+      "status": "未接入",
+      "implementation": [],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照",
+      "difference": "网络模块原独立截图目录整理流程尚未对应。"
+    },
+    {
+      "rpc": "internal.DeviceProFile.GetProFileList",
+      "feature": "列出描述文件",
+      "reference": "readable/app.e06e00e9.js:500",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/device-results.js",
+        "ui/enhancements.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "列表、安装、移除分开；安装提交不等于手机已确认。"
+    },
+    {
+      "rpc": "internal.DeviceProFile.InstallProFile",
+      "feature": "安装描述文件",
+      "reference": "readable/app.e06e00e9.js:504",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/device-results.js",
+        "ui/enhancements.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "列表、安装、移除分开；安装提交不等于手机已确认。"
+    },
+    {
+      "rpc": "internal.DeviceProFile.RemoveProFile",
+      "feature": "移除描述文件",
+      "reference": "readable/app.e06e00e9.js:508",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/device-results.js",
+        "ui/enhancements.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "列表、安装、移除分开；安装提交不等于手机已确认。"
+    },
+    {
+      "rpc": "internal.IosWebInspector.GetWebInspectorList",
+      "feature": "列出设备上的可检查网页/WebView",
+      "reference": "readable/app.e06e00e9.js:544",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/inspector.py",
+        "engine/inspector_bridge.py",
+        "ui/full-inspector.js",
+        "ui/webkit/PackageTraceHost.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果；完整前端、目标封套/消息保序、导出与断线回归通过",
+      "difference": "直接复用原 WebKit 前端，按 iOS 13–18.4 定义选择；更新版本用已有较早定义，新增协议未覆盖。传输为现有受保护本地 HTTP 通道而非原独立 WebSocket。"
+    },
+    {
+      "rpc": "internal.IosWebInspector.StartGin",
+      "feature": "启动本地调试 HTTP/WebSocket 中转",
+      "reference": "readable/app.e06e00e9.js:548",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/inspector.py",
+        "engine/inspector_bridge.py",
+        "ui/full-inspector.js",
+        "ui/webkit/PackageTraceHost.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果；完整前端、目标封套/消息保序、导出与断线回归通过",
+      "difference": "直接复用原 WebKit 前端，按 iOS 13–18.4 定义选择；更新版本用已有较早定义，新增协议未覆盖。传输为现有受保护本地 HTTP 通道而非原独立 WebSocket。"
+    },
+    {
+      "rpc": "internal.IosWebInspector.StartWebInspectorServer",
+      "feature": "启动设备端 Inspector 通道",
+      "reference": "readable/app.e06e00e9.js:552",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/inspector.py",
+        "engine/inspector_bridge.py",
+        "ui/full-inspector.js",
+        "ui/webkit/PackageTraceHost.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果；完整前端、目标封套/消息保序、导出与断线回归通过",
+      "difference": "直接复用原 WebKit 前端，按 iOS 13–18.4 定义选择；更新版本用已有较早定义，新增协议未覆盖。传输为现有受保护本地 HTTP 通道而非原独立 WebSocket。"
+    },
+    {
+      "rpc": "internal.IosWebInspector.StopGin",
+      "feature": "停止本地调试中转",
+      "reference": "readable/app.e06e00e9.js:556",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/inspector.py",
+        "engine/inspector_bridge.py",
+        "ui/full-inspector.js",
+        "ui/webkit/PackageTraceHost.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果；完整前端、目标封套/消息保序、导出与断线回归通过",
+      "difference": "直接复用原 WebKit 前端，按 iOS 13–18.4 定义选择；更新版本用已有较早定义，新增协议未覆盖。传输为现有受保护本地 HTTP 通道而非原独立 WebSocket。"
+    },
+    {
+      "rpc": "internal.IosWebInspector.StopWebInspectorServer",
+      "feature": "停止 Inspector 通道",
+      "reference": "readable/app.e06e00e9.js:560",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/inspector.py",
+        "engine/inspector_bridge.py",
+        "ui/full-inspector.js",
+        "ui/webkit/PackageTraceHost.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果；完整前端、目标封套/消息保序、导出与断线回归通过",
+      "difference": "直接复用原 WebKit 前端，按 iOS 13–18.4 定义选择；更新版本用已有较早定义，新增协议未覆盖。传输为现有受保护本地 HTTP 通道而非原独立 WebSocket。"
+    },
+    {
+      "rpc": "internal.PacpListen.ChangePack",
+      "feature": "切换 PCAP 采集 App/PID",
+      "reference": "readable/app.e06e00e9.js:615",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果；真实 PCAPNG 字节写读回测试通过",
+      "difference": "保存为实际 PCAPNG 扩展名；不宣称网络包已解密 HTTPS。"
+    },
+    {
+      "rpc": "internal.PacpListen.ExportPacp",
+      "feature": "导出包数据（方法名原拼写）",
+      "reference": "readable/app.e06e00e9.js:619",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果；真实 PCAPNG 字节写读回测试通过",
+      "difference": "保存为实际 PCAPNG 扩展名；不宣称网络包已解密 HTTPS。"
+    },
+    {
+      "rpc": "internal.PacpListen.PacpListenerClose",
+      "feature": "关闭 pcapd 监听",
+      "reference": "readable/app.e06e00e9.js:623",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果；真实 PCAPNG 字节写读回测试通过",
+      "difference": "保存为实际 PCAPNG 扩展名；不宣称网络包已解密 HTTPS。"
+    },
+    {
+      "rpc": "internal.PacpListen.StartPcapListener",
+      "feature": "开始 iOS 包采集",
+      "reference": "readable/app.e06e00e9.js:627",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果；真实 PCAPNG 字节写读回测试通过",
+      "difference": "保存为实际 PCAPNG 扩展名；不宣称网络包已解密 HTTPS。"
+    },
+    {
+      "rpc": "internal.Device.ListDevices",
+      "feature": "列出设备",
+      "reference": "readable/app.e06e00e9.js:2239",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "设备选择隔离；当前为操作时刷新，未独立复用原常驻监听。"
+    },
+    {
+      "rpc": "internal.Device.SelectDeviceById",
+      "feature": "按设备 ID 选择当前设备",
+      "reference": "readable/app.e06e00e9.js:2243",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/devices.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "设备选择隔离；当前为操作时刷新，未独立复用原常驻监听。"
+    },
+    {
+      "rpc": "internal.Device.StartDeviceListener",
+      "feature": "启动 iOS 设备变化监听",
+      "reference": "readable/app.e06e00e9.js:2247",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/device_watch.py",
+        "ui/device-watch.js"
+      ],
+      "verification": "真实本地 ADB 帧协议测试；USBMux SDK 边界、初始批次、插拔、授权变化、断线与清理测试；UI 自动更新测试",
+      "difference": "独立监听 ADB track-devices-l / USBMux Listen；服务断开后自动重连。不重置共享 ADB，不自动配对手机；未逐型号验收。"
+    },
+    {
+      "rpc": "internal.MitmProxy.ApplyScript",
+      "feature": "启停代理修改脚本",
+      "reference": "readable/app.e06e00e9.js:2263",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine-go/main.go",
+        "engine/proxy_core.py",
+        "engine/capture.py",
+        "ui/proxy-compatibility.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "Go/Goja、原主要脚本字段、多规则/方法、运行中更新、URL/方法改写。未复用 Ace 全部交互/未知宿主扩展。"
+    },
+    {
+      "rpc": "internal.MitmProxy.ApplyToPC",
+      "feature": "把代理应用到电脑系统配置",
+      "reference": "readable/app.e06e00e9.js:2267",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/system_proxy.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照；UI/配置冲突保护测试",
+      "difference": "未修改使用者现有系统代理做实机实验。"
+    },
+    {
+      "rpc": "internal.MitmProxy.CheckProFile",
+      "feature": "检查指定诊断/证书配置",
+      "reference": "readable/app.e06e00e9.js:2271",
+      "status": "部分接入",
+      "implementation": [
+        "engine/capture_preparation.py",
+        "engine/mobile_certificate.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "CA 可直接 USB 提交；CFNetwork 官方文件首次仍需导入，原下载地址当前无有效描述文件。"
+    },
+    {
+      "rpc": "internal.MitmProxy.CloseHttpProxy",
+      "feature": "关闭 HTTP/HTTPS 代理",
+      "reference": "readable/app.e06e00e9.js:2275",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/capture.py",
+        "engine/main.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "原界面与商业宿主去除；采集/导出为独立模块实现。"
+    },
+    {
+      "rpc": "internal.MitmProxy.ClosePcProxy",
+      "feature": "关闭/恢复电脑代理配置",
+      "reference": "readable/app.e06e00e9.js:2279",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/system_proxy.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "代码与已提取调用关系核对；未做原机端到端对照；UI/配置冲突保护测试",
+      "difference": "未修改使用者现有系统代理做实机实验。"
+    },
+    {
+      "rpc": "internal.MitmProxy.DeleteRecord",
+      "feature": "删除指定采集记录",
+      "reference": "readable/app.e06e00e9.js:2283",
+      "status": "保留设计差异",
+      "implementation": [
+        "engine/storage.py",
+        "ui/workbench.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "清空/删除显示行保留原件，符合已确定的证据存储方案。"
+    },
+    {
+      "rpc": "internal.MitmProxy.DeleteRecordAll",
+      "feature": "清空采集记录",
+      "reference": "readable/app.e06e00e9.js:2287",
+      "status": "保留设计差异",
+      "implementation": [
+        "engine/storage.py",
+        "ui/workbench.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "清空/删除显示行保留原件，符合已确定的证据存储方案。"
+    },
+    {
+      "rpc": "internal.MitmProxy.ExportProxyFile",
+      "feature": "导出代理 HAR",
+      "reference": "readable/app.e06e00e9.js:2291",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/capture.py",
+        "engine/main.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "原界面与商业宿主去除；采集/导出为独立模块实现。"
+    },
+    {
+      "rpc": "internal.MitmProxy.GetFileter",
+      "feature": "读取采集过滤条件（原拼写）",
+      "reference": "readable/app.e06e00e9.js:2295",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine-go/main.go",
+        "engine/proxy_core.py",
+        "engine/capture.py",
+        "ui/proxy-compatibility.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "Go/Goja、原主要脚本字段、多规则/方法、运行中更新、URL/方法改写。未复用 Ace 全部交互/未知宿主扩展。"
+    },
+    {
+      "rpc": "internal.MitmProxy.GetFilterStatus",
+      "feature": "读取脚本/过滤启用状态",
+      "reference": "readable/app.e06e00e9.js:2299",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine-go/main.go",
+        "engine/proxy_core.py",
+        "engine/capture.py",
+        "ui/proxy-compatibility.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "Go/Goja、原主要脚本字段、多规则/方法、运行中更新、URL/方法改写。未复用 Ace 全部交互/未知宿主扩展。"
+    },
+    {
+      "rpc": "internal.MitmProxy.InstallProfile",
+      "feature": "安装指定诊断/证书配置",
+      "reference": "readable/app.e06e00e9.js:2303",
+      "status": "部分接入",
+      "implementation": [
+        "engine/capture_preparation.py",
+        "engine/mobile_certificate.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果",
+      "difference": "CA 可直接 USB 提交；CFNetwork 官方文件首次仍需导入，原下载地址当前无有效描述文件。"
+    },
+    {
+      "rpc": "internal.MitmProxy.ReadJs",
+      "feature": "读取本地拦截脚本",
+      "reference": "readable/app.e06e00e9.js:2307",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine-go/main.go",
+        "engine/proxy_core.py",
+        "engine/capture.py",
+        "ui/proxy-compatibility.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "Go/Goja、原主要脚本字段、多规则/方法、运行中更新、URL/方法改写。未复用 Ace 全部交互/未知宿主扩展。"
+    },
+    {
+      "rpc": "internal.MitmProxy.ResetJs",
+      "feature": "恢复默认拦截脚本",
+      "reference": "readable/app.e06e00e9.js:2311",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine-go/main.go",
+        "engine/proxy_core.py",
+        "engine/capture.py",
+        "ui/proxy-compatibility.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "Go/Goja、原主要脚本字段、多规则/方法、运行中更新、URL/方法改写。未复用 Ace 全部交互/未知宿主扩展。"
+    },
+    {
+      "rpc": "internal.MitmProxy.SaveScript",
+      "feature": "保存拦截脚本",
+      "reference": "readable/app.e06e00e9.js:2315",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine-go/main.go",
+        "engine/proxy_core.py",
+        "engine/capture.py",
+        "ui/proxy-compatibility.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "Go/Goja、原主要脚本字段、多规则/方法、运行中更新、URL/方法改写。未复用 Ace 全部交互/未知宿主扩展。"
+    },
+    {
+      "rpc": "internal.MitmProxy.SetFileter",
+      "feature": "保存采集过滤条件（原拼写）",
+      "reference": "readable/app.e06e00e9.js:2319",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine-go/main.go",
+        "engine/proxy_core.py",
+        "engine/capture.py",
+        "ui/proxy-compatibility.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "Go/Goja、原主要脚本字段、多规则/方法、运行中更新、URL/方法改写。未复用 Ace 全部交互/未知宿主扩展。"
+    },
+    {
+      "rpc": "internal.MitmProxy.ShowHelp",
+      "feature": "打开代理帮助",
+      "reference": "readable/app.e06e00e9.js:2323",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/capture.py",
+        "engine/main.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "原界面与商业宿主去除；采集/导出为独立模块实现。"
+    },
+    {
+      "rpc": "internal.MitmProxy.StartGetHttpsListener",
+      "feature": "启动 MITM 代理采集",
+      "reference": "readable/app.e06e00e9.js:2327",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/capture.py",
+        "engine/main.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "原界面与商业宿主去除；采集/导出为独立模块实现。"
+    },
+    {
+      "rpc": "internal.TraceListen.DeleteRecord",
+      "feature": "删除指定采集记录",
+      "reference": "readable/app.e06e00e9.js:2385",
+      "status": "保留设计差异",
+      "implementation": [
+        "engine/storage.py",
+        "ui/workbench.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "清空/删除显示行保留原件。"
+    },
+    {
+      "rpc": "internal.TraceListen.DeleteRecordAll",
+      "feature": "清空采集记录",
+      "reference": "readable/app.e06e00e9.js:2389",
+      "status": "保留设计差异",
+      "implementation": [
+        "engine/storage.py",
+        "ui/workbench.js"
+      ],
+      "verification": "真实本地服务 / 自有流量与界面测试通过",
+      "difference": "清空/删除显示行保留原件。"
+    },
+    {
+      "rpc": "internal.TraceListen.ExportHar",
+      "feature": "导出 iOS 诊断 HAR",
+      "reference": "readable/app.e06e00e9.js:2393",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/diagnostics.py",
+        "engine/capture_preparation.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果；HAR 事件重组/导出测试",
+      "difference": "CFNetwork/HTTP archive 通道；不保证自定义网络栈、完整正文或任意系统版本，描述文件来源仍有缺口。"
+    },
+    {
+      "rpc": "internal.TraceListen.HttpListenerClose",
+      "feature": "关闭 iOS HTTP 诊断监听",
+      "reference": "readable/app.e06e00e9.js:2397",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/diagnostics.py",
+        "engine/capture_preparation.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果；HAR 事件重组/导出测试",
+      "difference": "CFNetwork/HTTP archive 通道；不保证自定义网络栈、完整正文或任意系统版本，描述文件来源仍有缺口。"
+    },
+    {
+      "rpc": "internal.TraceListen.StartTraceHttpListener",
+      "feature": "开始 iOS CFNetwork/TraceTap 监听",
+      "reference": "readable/app.e06e00e9.js:2401",
+      "status": "已接入（有边界）",
+      "implementation": [
+        "engine/diagnostics.py",
+        "engine/capture_preparation.py",
+        "engine/storage.py",
+        "ui/capture-workflow.js"
+      ],
+      "verification": "设备接口边界与异常测试；未取得逐型号真实设备结果；HAR 事件重组/导出测试",
+      "difference": "CFNetwork/HTTP archive 通道；不保证自定义网络栈、完整正文或任意系统版本，描述文件来源仍有缺口。"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+.journey-hidden { display:none!important; }
+.journey-steps { display:flex; gap:8px; padding:0 0 18px; }
+.journey-steps button { display:flex; align-items:center; gap:10px; flex:1; padding:13px 16px; text-align:left; border-color:#e2e5f0; background:#ffffff80; }
+.journey-steps span { display:grid; place-items:center; width:25px; height:25px; border-radius:50%; background:#eef0f7; font-size:11px; color:#8994aa; flex:none; }
+.journey-steps b { font-weight:500; font-size:12px; }
+.journey-steps button[aria-current=step] { border-color:#b3a6e5; background:linear-gradient(110deg,#eee9ff,#edf7fa); color:#63509e; }
+.journey-steps button[aria-current=step] span { background:#7e69bd; color:white; }
+.journey-card { margin-top:18px; padding:30px; }
+.journey-card h2,.journey-heading h2 { font-size:21px; color:#344e71; margin:10px 0; }
+.journey-card>p,.journey-heading p { color:#7a879e; font-size:12px; line-height:1.8; }
+.journey-identity { white-space:pre-line; line-height:1.9; padding:20px; border:1px solid #d9e9ec; border-radius:12px; background:linear-gradient(115deg,#f4f1ff,#ecf8f7); font-size:14px; color:#41617d; margin-top:20px; }
+.journey-actions { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:22px; }
+.journey-platforms { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; }
+.journey-platforms button { text-align:left; padding:20px; min-height:140px; }
+.journey-platforms span { display:block; width:35px; padding:8px 0; text-align:center; background:#f0edfc; border-radius:9px; color:#7a67b3; font-size:10px; }
+.journey-platforms b { display:block; margin:12px 0 8px; font-weight:600; color:#4c617e; }
+.journey-platforms small { display:block; line-height:1.6; color:#94a0b6; }
+#journeyFallback { margin-top:25px; border-top:1px solid #e8eaf2; padding-top:20px; }
+.journey-heading { display:flex; justify-content:space-between; align-items:center; gap:20px; margin:24px 0 18px; }
+.journey-heading p { margin-bottom:0; }
+.journey-heading button { flex:none; }
+.journey-callout { padding:12px; background:#f2f6fb; border-radius:9px; font-size:11px; color:#70819b; }
+body[data-journey=device] .tabs,body[data-journey=setup] .tabs,
+body[data-journey=device] .tab-panel,body[data-journey=setup] .tab-panel,
+body[data-journey=device] #artifactPanel,body[data-journey=setup] #artifactPanel,
+body[data-journey=work].chat-view #artifactPanel,body[data-journey=review] #artifactPanel { display:none!important; }
+body[data-journey=review] .tab-panel:not(#chatReview):not(#history) { display:none!important; }
+#sourceCapabilityHint { display:none; }
+.guide-launch-row { display:none; }
+.source-optional { margin:16px 0; }
+.source-optional label { display:inline-flex; width:min(45%,340px); margin:12px 15px 0 0; }
+.source-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#sourceSetup[data-phase=control] .source-limits { display:none; }
+.chat-setup { padding:15px 20px; }
+.chat-setup[open] .section-title { margin-top:15px; }
+.chat-advanced { margin:12px 0; padding:12px 0; border-block:1px solid #edf0f6; }
+.phone-control-more { margin-top:22px; }
+.phone-control-more>summary { min-height:36px; padding:8px 0; font-size:13px; }
+.phone-control-more .phone-keys { margin-top:12px; }
+.chat-auto>p.muted { font-size:10px; }
+@media(max-width:1120px) { .chat-workspace { grid-template-columns:1fr; gap:24px; } .chat-tools { position:static; padding:24px; } }
+#artifactPanel>summary { margin-bottom:14px; }
+body[data-journey=setup] .mirror { --mirror-height:clamp(520px,calc(100vh - 390px),840px); }
+body[data-journey=setup] .mirror[data-display-size=extra] { --mirror-height:clamp(680px,calc(100vh - 280px),1080px); }
+@media(max-width:650px) { .journey-platforms { grid-template-columns:1fr; } .journey-platforms button { min-height:100px; } .journey-steps { gap:4px; } .journey-steps button { flex-direction:column; padding:10px 4px; gap:6px; } .journey-steps b { font-size:10px; } .journey-card { padding:20px; } .journey-heading { align-items:start; flex-direction:column; gap:8px; } .source-fields { grid-template-columns:1fr; } .source-optional label { width:100%; } }

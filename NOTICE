@@ -1,0 +1,14 @@
+PackageTrace / 包迹
+Copyright (C) 2026 PackageTrace contributors.
+
+Project-owned source is released under GPL-3.0-only. See LICENSE.
+Third-party components retain their own copyright and license notices.
+See THIRD-PARTY-NOTICES.md and the third-party-licenses directories.
+
+Public-source preparation on 2026-12-03 includes removal of shared Telegram
+API credentials and private/runtime data, original replacement SVG assets,
+pinned public-upstream WebKit rebuilding, a candidate-selection state race
+fix, and bounded atomic-JSON retries for transient Windows sharing errors.
+
+This is an alpha development version. See VALIDATION.md for actual checks
+and the limits of simulated tests and device coverage.

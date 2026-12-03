@@ -1,0 +1,12 @@
+{
+  "webkit": {
+    "url": "https://github.com/WebKit/WebKit.git",
+    "commit": "e9cce05f5f21694f3c7f2d384199abb595056150",
+    "path": "Source/WebInspectorUI/UserInterface"
+  },
+  "chromiumCompatibility": {
+    "url": "https://github.com/HimbeersaftLP/ios-safari-remote-debug-kit.git",
+    "commit": "5c44158446ecafbbeff1cfd6d06ad27ff1a37cc5",
+    "path": "src/injectedCode"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "x264-COPYING": "https://raw.githubusercontent.com/mirror/x264/master/COPYING",
+  "x265-COPYING": "https://raw.githubusercontent.com/videolan/x265/master/COPYING",
+  "libvpx-LICENSE": "https://raw.githubusercontent.com/webmproject/libvpx/main/LICENSE",
+  "libwebp-COPYING": "https://raw.githubusercontent.com/webmproject/libwebp/main/COPYING",
+  "libopus-COPYING": "https://raw.githubusercontent.com/xiph/opus/main/COPYING",
+  "libdav1d-COPYING": "https://raw.githubusercontent.com/videolan/dav1d/master/COPYING",
+  "libvmaf-LICENSE": "https://raw.githubusercontent.com/Netflix/vmaf/master/LICENSE",
+  "libvpl-LICENSE": "https://raw.githubusercontent.com/intel/libvpl/main/LICENSE",
+  "SVT-AV1-LICENSE": "https://gitlab.com/AOMediaCodec/SVT-AV1/-/raw/master/LICENSE.md",
+  "zlib-LICENSE": "https://raw.githubusercontent.com/madler/zlib/master/LICENSE",
+  "gcc-COPYING.RUNTIME": "https://raw.githubusercontent.com/gcc-mirror/gcc/master/COPYING.RUNTIME",
+  "winpthreads-COPYING": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/master/mingw-w64-libraries/winpthreads/COPYING",
+  "libiconv-COPYING.LIB": "https://raw.githubusercontent.com/arthenica/libiconv/master/COPYING.LIB"
+}

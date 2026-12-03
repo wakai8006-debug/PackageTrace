@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>包迹 · 安装与手机设置教程</title><link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script></head>
+<body class="guide-standalone">
+<main id="captureGuideContent" class="capture-guide">
+  <div class="guide-intro"><span class="guide-kicker">包迹 · 首次接入指南 · 0.9.2</span><h1>先装好工具，再打开手机设置。</h1><p>按手机类型，完成下载、安装、授权和连接检查。每步说明在哪里操作，以及成功后看到什么。</p></div>
+  <p class="guide-download-hint">下载入口均指向官方站点。在工具内点链接会显示可复制地址，请粘贴到电脑浏览器打开；离线教程中的链接可直接打开。下载需联网，阅读教程不需要。</p>
+  <nav class="guide-platforms" aria-label="选择手机教程"><button type="button" data-guide-platform="android" aria-pressed="true">Android / ADB 鸿蒙</button><button type="button" data-guide-platform="ios" aria-pressed="false">iPhone / iPad</button><button type="button" data-guide-platform="harmony-next" aria-pressed="false">纯鸿蒙 / NEXT</button></nav>
+
+  <section class="guide-platform" data-guide-section="android" aria-label="Android 安装与设置">
+    <h2>Android：打开 USB 调试，确认电脑已获授权</h2>
+    <div class="guide-kit"><b>需要安装什么</b><p>包迹已包含 ADB 和 scrcpy 投屏核心，通常不用另装 Android Studio 或 Escrcpy。电脑识别不了手机时，再安装该品牌的 USB 驱动。准备一根支持数据传输的 USB 线。</p></div>
+    <ol class="guide-steps">
+      <li><b>电脑：完整解压并打开包迹</b><p>右键发行 ZIP →“全部解压”，进入解压后的目录，双击 <code>PackageTrace.exe</code>。不要在 ZIP 内直接运行，也不要只复制 EXE。进入左侧“手机取证”。</p><p class="guide-result">成功标志：可以看到“连接你的设备”和设备下拉框。</p></li>
+      <li><b>手机：先显示“开发者选项”</b><p>打开“设置”，搜索“关于手机”，找到“版本号 / Build number”，连续点击 <strong>7 次</strong>；如要求锁屏密码，在手机上输入。</p><div class="guide-path">常见路径：设置 → 关于手机 → 版本号<br>三星常见路径：设置 → 关于手机 → 软件信息 → 编译编号</div><p>华为 HarmonyOS 2–4 可在关于手机中连续点击 HarmonyOS 版本号 7 次；HarmonyOS 5 及以上请切到“纯鸿蒙 / NEXT”教程。名称随机型变化，可使用设置页搜索。</p><p class="guide-result">成功标志：提示已处于开发者模式，设置中能找到“开发者选项 / 开发人员选项”。</p></li>
+      <li><b>手机：打开 USB 调试</b><div class="guide-path">设置 → 搜索“开发者选项” → 打开总开关 → USB 调试 → 开启并确认</div><p>本流程只需调试连接，不需要开启 OEM 解锁、解锁 Bootloader 或恢复出厂设置。</p><p class="guide-result">成功标志：“USB 调试”的开关保持开启。</p></li>
+      <li><b>手机与电脑：连接数据线，允许此电脑</b><p>手机保持解锁，用数据线连接电脑。看到“允许 USB 调试吗”时，核对这是当前采集电脑，再点“允许”。有些机型需要先在 USB 通知中选择“传输文件”才建立数据连接。</p><p>回包迹点“刷新设备”。若显示“待授权”，回到手机处理弹窗；若无弹窗，可保持解锁重新插线。“高级连接设置”的路径通常留空。</p><p class="guide-result">成功标志：设备列表出现对应型号，并显示“已授权”。仅能充电不算连接成功。</p></li>
+      <li><b>电脑：只有识别失败时才补装 USB 驱动</b><p>右键 Windows 开始按钮 →“设备管理器”，检查手机是否带黄色感叹号。到该品牌官网下载驱动并运行安装程序；若得到驱动文件夹，右键对应设备 →“更新驱动程序”→“浏览我的电脑以查找驱动程序”，选择解压后的驱动目录。重新插线，再刷新设备。</p><p class="guide-ref">下载入口：<a href="https://developer.android.com/studio/run/oem-usb" target="_blank" rel="noreferrer">Android 官方 OEM 驱动列表</a>。按手机品牌选择，Google USB 驱动不是所有品牌的通用驱动。</p><p class="guide-result">成功标志：驱动异常消失，包迹能列出已授权设备。</p></li>
+      <li><b>包迹：检查投屏与拖动</b><p>选定手机 →“开始投屏”→ 勾选“允许电脑操作”。在聊天内容区域轻拖一次。如果可以看画面但不能控制，检查厂商额外的调试输入选项；例如部分小米机型需要“USB 调试（安全设置）”并重启，按该机型提示操作。</p><p class="guide-result">成功标志：电脑看到完整手机画面，拖动后手机内容同步移动。</p></li>
+    </ol>
+    <p class="guide-ref">设置依据：<a href="https://developer.android.com/studio/debug/dev-options" target="_blank" rel="noreferrer">Android 开发者选项</a> · <a href="https://consumer.huawei.com/cn/support/content/zh-cn02842747/" target="_blank" rel="noreferrer">华为开发者选项</a> · <a href="https://github.com/Genymobile/scrcpy#prerequisites" target="_blank" rel="noreferrer">scrcpy 连接说明</a></p>
+    <p class="guide-ready">完成这些设置后，可以进入聊天采集；首次先试翻一页。</p>
+  </section>
+
+  <section class="guide-platform" data-guide-section="ios" aria-label="iPhone 安装与设置" hidden>
+    <h2>iPhone：安装电脑连接软件，打开开发者模式，再准备 WDA</h2>
+    <div class="guide-kit"><b>需要安装什么</b><p>Windows：Apple 设备、一个 AirPlay 投屏接收软件，以及用于安装/运行 WDA 的工具。手机：有效签名、适用于这台设备的 WDA 控制组件。</p><p>包迹当前不内置 iPhone 投屏接收器，不会替你签名或安装 WDA。仅有 Apple ID 或一个投屏窗口，尚不能自动翻页。</p></div>
+    <ol class="guide-steps">
+      <li><b>Windows：安装“Apple 设备”</b><p>在 Microsoft Store 搜索“Apple 设备 / Apple Devices”，确认发布者为 Apple，点击“获取 / 安装”，完成后打开。也可从下面的 Apple 官方页面进入下载。已有正常工作的 Apple 连接环境可跳过重复安装。</p><p class="guide-ref"><a href="https://support.apple.com/zh-cn/118290" target="_blank" rel="noreferrer">Apple 官方 Windows 下载入口</a></p><p class="guide-result">成功标志：开始菜单可以打开“Apple 设备”。</p></li>
+      <li><b>iPhone：信任电脑</b><p>解锁手机并用数据线连接。电脑端选择连接的设备；手机弹出“要信任此电脑吗”时点“信任”，按提示在手机输入密码。</p><p class="guide-result">成功标志：“Apple 设备”能显示这台 iPhone。此步骤只确认连接，不需要执行同步、恢复或系统更新。</p><p class="guide-ref"><a href="https://support.apple.com/zh-cn/109054" target="_blank" rel="noreferrer">Apple：信任电脑的操作说明</a></p></li>
+      <li><b>iPhone：打开开发者模式和自动化设置</b><div class="guide-path">iOS 16 及以上：设置 → 隐私与安全性 → 开发者模式 → 开启 → 按提示重启 → 解锁后再次确认开启</div><p>随后在“设置 → 开发者 / Developer”里找到 <code>Enable UI Automation</code> 并开启。不要把 Safari 的“远程自动化”当作同一个开关。</p><p>找不到“开发者模式”时，先完成开发配对或开发签名 App 的准备；常见路径是在 Mac 的 Xcode“Devices and Simulators”中配对后再查看。iOS 15 及更早没有这个开关，不能通过寻找同名菜单解决 WDA 版本兼容问题。</p><p class="guide-result">成功标志：重启确认后，开发者模式保持开启，WDA 所需的 UI Automation 已启用。</p><p class="guide-ref"><a href="https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device" target="_blank" rel="noreferrer">Apple 开发者模式说明</a> · <a href="https://appium.github.io/appium-xcuitest-driver/latest/getting-started/device-setup/" target="_blank" rel="noreferrer">WDA 设备设置要求</a></p></li>
+      <li><b>Windows 与 iPhone：安装并打开投屏</b><p>这里以 AirServer 为例，它是需授权的软件，可按官方条件试用；已有正常的 AirPlay 接收软件可继续使用。在电脑打开官方下载页，选 Windows 版本，下载并完成安装，再从开始菜单启动。</p><p class="guide-ref"><a href="https://www.airserver.com/Download" target="_blank" rel="noreferrer">AirServer 官方下载</a> · <a href="https://support.airserver.com/support/solutions/articles/43000535997-how-to-screen-mirror-your-ios-device-to-airserver" target="_blank" rel="noreferrer">官方 iPhone 投屏步骤</a></p><div class="guide-path">电脑和 iPhone 连接同一局域网 → iPhone 打开控制中心 → 屏幕镜像 → 选择这台电脑 → 输入电脑显示的验证码（如有）</div><p>Face ID 机型从屏幕右上角下滑打开控制中心；带主屏幕按钮的机型从底边上滑。投屏软件的网络访问按所用网络配置，不必关闭整个防火墙。</p><p class="guide-result">成功标志：电脑窗口里显示完整、正在更新的手机画面。这个窗口负责画面，下一步 WDA 负责拖动。</p></li>
+      <li><b>准备可安装的 WDA：按你手上的材料选择</b><p>WDA 是测试控制组件，不能从 App Store 下载一个通用版本就用。有效签名与描述文件需覆盖目标设备，组件也必须兼容其 iOS。<strong>有可用签名包</strong>可直接展开 Windows 步骤；<strong>没有签名包</strong>先按 Mac / Xcode 步骤准备。</p>
+        <details class="guide-preparation"><summary>没有签名包：在 Mac 安装 Xcode，签名并构建 WDA</summary>
+          <ol><li>在 Mac 的 App Store 安装 Xcode，版本需支持目标 iOS。首次打开，按提示安装所需组件。进入 Xcode → Settings → Accounts，添加用于开发签名的 Apple 账号。</li><li>在 Mac 安装符合 Appium 要求的 Node.js LTS（官网选择 macOS 安装包，双击完成安装）。打开“终端”，逐条执行以下命令以安装 Appium、XCUITest 驱动并打开其 WDA 工程；已有环境可直接执行最后一条：<pre><code>npm install -g appium
+appium driver install xcuitest
+appium driver run xcuitest open-wda</code></pre>安装报版本或权限错误时先解决对应提示，命令全部成功后再做下一步。</li><li>USB 连接手机并信任 Mac，在 Xcode 的“Window → Devices and Simulators”完成配对。选中工程的 <code>WebDriverAgentRunner</code> Target，打开“Signing &amp; Capabilities”，勾选自动管理签名，选择自己的 Team，使用该团队可签名的唯一 Bundle Identifier。</li><li>顶部 Scheme 选 <code>WebDriverAgentRunner</code>，运行目标选这台真机，点击“Product → Test”。若手机提示未信任开发者，进入“设置 → 通用 → VPN 与设备管理”，按提示信任自己刚使用的开发签名，再运行 Test。此入口不一定始终出现。</li><li>保存签名的 <code>WebDriverAgentRunner-Runner.app</code>、实际 Runner Bundle ID、测试包名称以及签名有效期。构建产物通常在 Xcode DerivedData 的 <code>Build/Products/Debug-iphoneos/</code> 下。复制完整 .app 目录到 Windows；不要使用名称含 sim 的模拟器包。</li></ol>
+          <p>不同 WDA / iOS 的 XCTest 运行方式有差异，产物还需符合 Windows 启动工具要求。在 Mac 运行成功不等于 Windows 已能启动；Apple 账号也不自动保证拥有覆盖目标手机的有效签名。</p>
+          <p class="guide-ref"><a href="https://developer.apple.com/xcode/" target="_blank" rel="noreferrer">Xcode 下载与版本信息</a> · <a href="https://nodejs.org/en/download" target="_blank" rel="noreferrer">Node.js 下载</a> · <a href="https://appium.io/docs/en/latest/quickstart/requirements/" target="_blank" rel="noreferrer">Appium 版本要求</a> · <a href="https://appium.github.io/appium-xcuitest-driver/latest/getting-started/installation/" target="_blank" rel="noreferrer">驱动安装说明</a> · <a href="https://github.com/appium/WebDriverAgent" target="_blank" rel="noreferrer">WDA 官方项目</a> · <a href="https://appium.github.io/appium-xcuitest-driver/latest/getting-started/provisioning-profile/full-manual-config/" target="_blank" rel="noreferrer">签名逐步配置</a> · <a href="https://appium.github.io/appium-xcuitest-driver/latest/guides/run-preinstalled-wda/" target="_blank" rel="noreferrer">运行器版本要求</a></p>
+        </details>
+        <details class="guide-preparation"><summary>已有兼容签名包：在 Windows 安装、运行并连接 WDA</summary>
+          <p>下面以 go-ios 1.3.2 的命令形式示例，尚未经本项目真机验收。需要先完成信任、开发者模式，并有支持这台手机的签名包。示例路径、UDID 和 Bundle ID 都要换成实际值。</p>
+          <ol><li>从官方 Releases 下载 Windows x64 文件，完整解压到固定目录，例如 <code>C:\PhoneTools\go-ios</code>。若文件名不是 <code>ios.exe</code>，下面改用实际文件名。进入该目录，在资源管理器地址栏输入 <code>powershell</code> 并回车，先查看版本和设备：</li></ol>
+          <pre><code>.\ios.exe version
+.\ios.exe list</code></pre>
+          <p>记录列出的手机 UDID；后续命令都指定同一 UDID。空列表时先处理 Apple 驱动、数据线及“信任电脑”。</p>
+          <ol start="2"><li>iOS 17 及以上按 go-ios 要求准备隧道：从 Wintun 官方站点下载，按电脑架构取对应 <code>wintun.dll</code>，根据 go-ios 说明放入 <code>C:\Windows\System32</code>（需要管理员权限）。系统已有该文件时先核对，不覆盖未知版本。以管理员身份打开 PowerShell，进入 go-ios 目录：</li></ol>
+          <pre><code>.\ios.exe tunnel start --udid="替换为手机UDID"</code></pre>
+          <p>保留该窗口；另开 PowerShell，进入同一工具目录，准备开发者镜像并安装有效签名的 .app / IPA：</p>
+          <pre><code>.\ios.exe image auto --udid="替换为手机UDID"
+.\ios.exe install --udid="替换为手机UDID" --path="C:\PhoneTools\WDA\WebDriverAgentRunner-Runner.app"</code></pre>
+          <p>镜像准备可能联网下载。安装成功会有 WDA Runner；签名失败、设备不在描述文件内、镜像不匹配时，先修复对应条件。</p>
+          <ol start="3"><li>通过 XCTest 运行器启动 WDA，保留运行窗口。下面参数取自构建产物，Runner ID 不一定等于工程的基础 ID；测试包名称不同也要修改：</li></ol>
+          <pre><code>.\ios.exe runwda --udid="替换为手机UDID" --bundleid="替换为实际WDA应用ID" --testrunnerbundleid="替换为实际测试运行器ID" --xctestconfig="WebDriverAgentRunner.xctest"</code></pre>
+          <p>成功依据是日志显示 WDA HTTP 服务开始监听，而非仅打开了普通 App。</p>
+          <ol start="4"><li>建立本机端口转发。本示例使用 pymobiledevice3：安装与其兼容的官方 Python，确认 PowerShell 中 <code>py --version</code> 可用，再逐条执行：</li></ol>
+          <pre><code>py -m pip install pymobiledevice3
+py -m pymobiledevice3 usbmux forward 8100 8100 --udid "替换为手机UDID"</code></pre>
+          <p>保留转发窗口，它不会替代 WDA 启动。8100 被占用时可将第一处改为 8101，包迹也填 8101；第二处仍为手机 WDA 端口。</p>
+          <p class="guide-ref">下载安装：<a href="https://github.com/danielpaulus/go-ios/releases/tag/v1.3.2" target="_blank" rel="noreferrer">go-ios Windows 文件</a> · <a href="https://www.wintun.net/" target="_blank" rel="noreferrer">Wintun</a> · <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noreferrer">Python Windows</a> · <a href="https://github.com/doronz88/pymobiledevice3" target="_blank" rel="noreferrer">pymobiledevice3 安装说明</a></p>
+          <p class="guide-ref">命令与适用条件：<a href="https://github.com/danielpaulus/go-ios/tree/v1.3.2" target="_blank" rel="noreferrer">go-ios 文档</a> · <a href="https://github.com/danielpaulus/go-ios/blob/v1.3.2/main.go" target="_blank" rel="noreferrer">命令参数</a> · <a href="https://github.com/doronz88/pymobiledevice3/blob/master/pymobiledevice3/cli/usbmux.py" target="_blank" rel="noreferrer">回环端口转发</a></p>
+          <p class="guide-note">缺少兼容签名包、签名过期或系统不受工具支持时，这条分支不能完成。教程不等于实机安装已成功，包迹没有打包或自动执行这些外部安装步骤。</p>
+        </details>
+        <p class="guide-result">成功标志：在当前 Windows 浏览器打开 <code>http://127.0.0.1:8100/status</code>，可看到 WDA JSON 状态和手机系统信息。拒绝连接、普通网页或 Appium 的状态页均不算通过。</p>
+      </li>
+      <li><b>包迹：最后接入画面与控制</b><p>“选择其它手机类型”→“iPhone / iPad”，控制方式选 WDA，地址填 <code>http://127.0.0.1:8100</code>（不加 /status）。读取窗口列表并选投屏窗口，预览后只框完整手机屏幕；核对控制设备与画面一致，勾选两处确认，再连接。</p><p class="guide-result">成功标志：提示“画面与翻页控制已连接”。开始聊天采集后试翻一页，确认手机确实移动。</p></li>
+    </ol>
+    <p class="guide-ready">再次采集通常需重新连接、打开投屏、启动 WDA 和转发；签名到期需重新准备。保持 iPhone 解锁，本通道不保证熄屏采集。</p>
+  </section>
+
+  <section class="guide-platform" data-guide-section="harmony-next" aria-label="纯鸿蒙安装与设置" hidden>
+    <h2>纯鸿蒙：安装 HDC，重启开启开发者选项，再打开 USB 调试</h2>
+    <div class="guide-kit"><b>需要安装什么</b><p>Windows：华为官方 Command Line Tools 或 DevEco Studio 中的 HDC，以及该手机可用的投屏软件。HDC 和 ADB 不同。已能通过包迹内置 ADB 投屏与控制的鸿蒙手机，可用 Android 教程。</p></div>
+    <ol class="guide-steps">
+      <li><b>电脑：下载并解压 HDC 所在的工具包</b><p>打开华为 DevEco Studio 资源页，选 <strong>Windows 版 Command Line Tools</strong>，按页面要求登录并下载，完整解压到固定目录。已有 DevEco Studio 可直接使用其中的工具。保留整个工具包，不要只拿走 hdc.exe。</p><p class="guide-ref"><a href="https://developer.huawei.com/consumer/cn/deveco-studio/resources/" target="_blank" rel="noreferrer">华为官方下载：Command Line Tools / DevEco Studio</a></p><div class="guide-path">在解压或安装目录寻找：sdk → default → openharmony → toolchains → hdc.exe</div><p>版本不同路径可能变化，可在该目录搜索 <code>hdc.exe</code>。找到后按住 Shift 右键文件 →“复制文件地址”；粘到包迹“HDC 程序”时，去掉复制结果可能带有的首尾引号。</p><p class="guide-result">成功标志：找到 hdc.exe，记下完整路径；它不是 ADB 路径。</p></li>
+      <li><b>手机：开启开发者选项并按提示重启</b><div class="guide-path">HarmonyOS 5 及以上：设置 → 搜索“关于手机”或“软件版本” → 连续点击“软件版本号”7 次 → 确认重启并开启</div><p>重启后解锁；按手机提示输入密码。受设备管理、使用模式等限制而无法开启时，应先确认设备允许开发调试，不要按旧版鸿蒙菜单硬套。</p><p class="guide-result">成功标志：设置可搜索到“开发者选项”，开关处于开启状态。</p><p class="guide-ref"><a href="https://consumer.huawei.com/cn/support/content/zh-cn02842747/" target="_blank" rel="noreferrer">华为：分版本开启方法</a></p></li>
+      <li><b>手机：打开 USB 调试并允许连接</b><div class="guide-path">设置 → 系统 → 开发者选项 → USB 调试 → 开启 / 允许</div><p>用数据线连接电脑，保持解锁并在手机确认调试授权。部分版本可在设置直接搜索“USB 调试”。</p><p class="guide-result">成功标志：调试开关开启，连接授权已确认。</p><p class="guide-ref"><a href="https://consumer.huawei.com/cn/support/content/zh-cn00698619/" target="_blank" rel="noreferrer">华为：HarmonyOS 5 USB 调试步骤</a></p></li>
+      <li><b>电脑：检查设备编号和滑动能力</b><p>进入 hdc.exe 所在文件夹，在资源管理器地址栏输入 <code>powershell</code> 并回车。执行第一条，复制目标设备编号，再替换第二条中的占位文字：</p><pre><code>.\hdc.exe list targets
+.\hdc.exe -t '替换为设备编号' shell uitest uiInput help</code></pre><p class="guide-result">成功标志：第一条列出目标设备，第二条帮助包含 <code>swipe</code>。只有编号而没有滑动支持，仍不能自动翻页。</p><p>无设备时检查数据线、授权、SDK 版本和驱动；权限拒绝或命令不存在时核对该机型是否开放能力。OpenHarmony 文档有该命令，不保证每台商业鸿蒙手机都可用。</p><p class="guide-ref"><a href="https://github.com/openharmony/docs/blob/master/zh-cn/application-dev/dfx/hdc.md" target="_blank" rel="noreferrer">HDC 获取与连接</a> · <a href="https://github.com/openharmony/docs/blob/master/zh-cn/application-dev/application-test/uitest-guidelines.md" target="_blank" rel="noreferrer">UITest 命令</a></p></li>
+      <li><b>电脑与手机：安装并打开可用投屏软件</b><p>以兼容的华为电脑为例：在官方页面安装或更新“华为电脑管家”，打开“我的设备 → 我的手机 → 立即连接”；手机开启 WLAN、蓝牙，按双方弹窗完成连接。具体型号可能要求相同华为账号，按适用机型说明操作，并记录账号/设置变化。</p><p class="guide-ref"><a href="https://consumer.huawei.com/cn/support/pc-manager/" target="_blank" rel="noreferrer">华为电脑管家官方下载</a> · <a href="https://consumer.huawei.com/cn/support/content/zh-cn16062261/" target="_blank" rel="noreferrer">HarmonyOS 5 及以上无线协同示例</a></p><p>此方法有手机与电脑兼容性限制，非兼容电脑不能仅靠安装电脑管家实现。HarmonyOS 5 及以上多屏协同不能直接照搬旧版 USB 接法；USB HDC 控制与无线投屏是两条连接。已有兼容投屏软件可继续使用。</p><p class="guide-result">成功标志：Windows 出现完整、持续更新的手机窗口。没有投屏来源时，当前包迹不能只靠 HDC 完成画面采集。</p></li>
+      <li><b>包迹：填入工具路径与手机参数</b><p>“选择其它手机类型”→“HarmonyOS NEXT / 纯鸿蒙”，控制选 HDC / UITest。填入 hdc.exe 完整路径、设备编号；宽高填当前手机实际像素尺寸，不是电脑窗口尺寸。核对“关于手机”及显示分辨率设置，旋转或调整分辨率后需重新核对。</p><p>读取窗口列表 → 选投屏窗口 → 预览并框选完整手机屏幕 → 核对两条连接对应同一设备 → 勾选确认 →“连接画面与翻页控制”。</p><p class="guide-result">成功标志：连接成功；开始聊天采集后试翻一页，真实聊天内容随之移动。</p></li>
+    </ol>
+    <p class="guide-ready">同时通过三个检查：HDC 能列出手机、UITest 有 swipe、电脑已有实时投屏窗口。</p>
+  </section>
+  <details class="guide-workflow" id="guideWorkflow"><summary>安装与设置完成了？展开查看采集的 5 步</summary>
+    <ol class="guide-steps"><li><b>定位聊天，开始保存</b><p>在手机打开目标 App 和聊天，填写案件、App、会话标题及对方信息。先在“识别手机”选择已授权设备，下一步点击“开始投屏”，核对画面后点“画面正确 · 选择采集方式”。在“聊天采集”点击“开始聊天采集”，确认显示“录像中”；此时已保存起始页。会话资料可展开补填。可先打开对方资料页，用“保存此页并标记”留存，再回到聊天起点。</p></li><li><b>设定方向和内容区域</b><p>开始采集后展开“自动翻页采集”：从最近消息往历史采集，选“查看更早消息”；从历史往后采集，选“查看更新消息”。在“调整等待时间、区域与运行上限”中，用画面上的区域边界排除顶栏、输入框和键盘，只覆盖能拖动的聊天内容。首次建议“慢速”，先按指定次数试采 <strong>10 次</strong>。</p><div class="guide-direction"><span>看更早：手势向下 ↓</span><span>看更新：手势向上 ↑</span><small>特殊 App 可能不同，以试翻后的实际消息顺序为准。</small></div></li><li><b>试翻一页，看清结果</b><p>点击“试翻一页 · 保存前后画面”，会保存拖动前后整屏。观察是否是同一聊天、方向是否正确、相邻页是否有重复上下文。iPhone / 纯鸿蒙检测到变化后才会开放连续翻页；“有变化”不等于没有漏消息。</p></li><li><b>开始自动翻页，随时暂停</b><p>点击“开始自动翻页”。工具会反复拖动、等待稳定、逐页保存并记录录像位置。不知道总页数时选择“不知道页数 · 自动检查边界”。画面不动会先等待加载；本轮有过有效移动后，连续 3 次翻页并等待仍不动，提示疑似到顶或底并暂停翻页，录像继续。若一直没有有效移动、出现弹窗或加载未稳，会显示“无法判断”，需检查后再继续。安全上限是防止持续运行的翻页次数，不是聊天总页数；达到上限可核对后再开始一轮。需要查看付款信息或处理弹窗时，先点“暂停翻页 · 录像继续”，等当前手势结束再操作；保存重点后回到原位置，再试翻并继续。</p></li><li><b>结束、核对、导出</b><p>到达计划范围后点击顶部“结束并整理”，等待保存完成。在第 4 步“查看结果”的“会话记录”查看首尾页、页序、上下文重叠和“采集过程与缺口”；点击重点可查看关联录像。核对后点击“导出阅读包 ZIP”。完整解压后打开 <code>index.html</code>，可以离线翻页和播放录像。</p></li></ol>
+    <p class="guide-note">截图是独立整屏，不需要拼图。采集完成仅表示本次任务已结束，不表示全部历史已取得。原始页图与录像均保留；目前不采集音频。</p>
+  </details>
+  <section class="guide-troubleshoot" id="guideTroubleshoot"><h2>安装或设置卡住时</h2>
+    <details><summary>找不到开发者选项 / 开发者模式</summary><p>Android 先在“关于手机”连点版本号 7 次。HarmonyOS 5 及以上还要按提示重启。iPhone 的入口可能需开发配对才出现，且 iOS 15 及以下没有同名开关。先核对系统版本，不要改用刷机或抹除方案。</p></details>
+    <details><summary>安装链接在工具里点了没跳转</summary><p>链接下方会显示并选中官方地址，按 Ctrl+C 复制，在电脑浏览器地址栏按 Ctrl+V 打开。EXE 旁“手机采集教程.html”用外部浏览器打开时，链接可直接访问。</p></details>
+    <details><summary>WDA 有图标，地址却打不开</summary><p>安装、通过 XCTest 运行、端口转发是三个步骤。检查实际运行器、开发者镜像、隧道与转发进程；签名到期或不覆盖这台设备时需重新准备，不是重复点击图标就能解决。</p></details>
+    <details><summary>没有设备，或只有画面不能自动翻页</summary><p>Android 检查数据线、USB 调试及手机授权，再“刷新设备”。iPhone / 纯鸿蒙不会因为插线就自动出现在 ADB 列表，应从“选择其它手机类型”配置。若选了“仅保存画面”，需先结束当前采集、断开预览，再连接 WDA / HDC 控制。</p></details>
+    <details><summary>“试翻一页”或“开始自动翻页”是灰色</summary><p>先选设备并点击“开始聊天采集”，等待实时画面和“录像中”。试翻期间等待完成；iPhone / 纯鸿蒙必须试翻成功。重连、改变方向或上下边界后需要再试翻。只有画面来源没有自动翻页能力。</p></details>
+    <details><summary>WDA 连不上，或提示尺寸、比例不匹配</summary><p>在当前 Windows 检查 WDA 的 <code>/status</code>，确认运行器、签名和转发进程有效，地址是对应手机的本机端口。尺寸不匹配时，结束采集并重新框选完整手机屏幕，检查方向；鸿蒙还需核对手机实际像素尺寸。不要拉伸选区或随意改尺寸凑比例。</p></details>
+    <details><summary>不知道有多少页，怎样知道是否到顶或底</summary><p>使用自动检查边界模式，无需填写总页数。“检测到内容移动”说明本次所选方向仍有可见位移；“正在检查边界”表示等待和复查；“疑似到达边界”表示连续 3 次翻页并等待后仍无移动；“无法判断”表示需要检查加载、控制或选区。安全上限到达时可开始下一轮。即使提示疑似边界，也请核对 App 的首尾消息、历史提示和网络状态；只检查本轮所选方向，不会自动转向，也不能证明另一端已采集完整。原图、判断过程和录像均保留。</p></details>
+    <details><summary>试翻没有变化，或连续翻页自动暂停</summary><p>可能到达聊天边界，也可能加载慢、弹窗遮挡、拖错区域或控制失效。先暂停，核对手机与电脑是否同步，移开键盘或弹窗，使用“慢速”重新试翻。重复停住不代表历史已经全部采完；必要时记录原因后手工补充页面。</p></details>
+    <details><summary>窗口关闭、手机锁屏或连接断开</summary><p>保持原投屏窗口打开，不要最小化、缩放或改变手机方向。关闭包迹预览通常不停止后台录像，关闭原投屏软件则会失去画面。断线后检查缺口并恢复连接，核对聊天位置；自动翻页不会自行恢复。iPhone / 纯鸿蒙不保证熄屏继续采集；Android 要使用包迹“手机熄屏”，直接按电源键可能锁屏。</p></details>
+    <details><summary>文件保存在哪，如何交给其他人</summary><p>默认位置为 <code>%LOCALAPPDATA%\PackageTrace\workspaces\default\modules\mobile.forensics\chat-sessions\</code>。使用自定义工作空间时，以“高级连接设置”显示的模块数据目录为准。日常交接使用“导出阅读包 ZIP”，不要只复制网页或单个 EXE；交接前完整解压并实际打开检查。</p></details>
+  </section>
+  <p class="guide-footnote">教程核对日期：2026-10-01。记录安装组件、签名有效期、重启及设置变更；采集后按现场流程恢复。本教程随工具离线提供；打开、切换教程不会发送手机手势，也不会暂停正在运行的任务。首次接入仍需组件和真机检查；iPhone / 纯鸿蒙尚未完成本项目真机验收。</p>
+</main>
+</body></html>

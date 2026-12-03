@@ -1,0 +1,146 @@
+<Window x:Class="PackageTrace.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:w="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        xmlns:acquire="clr-namespace:PackageAcquire.Browser;assembly=PackageAcquire.Browser.Wpf"
+        xmlns:local="clr-namespace:PackageTrace.Desktop"
+        Title="包迹 · 取证工具集" Width="1440" Height="920" MinWidth="1060" MinHeight="680"
+        WindowStyle="None" ResizeMode="CanResize" WindowStartupLocation="CenterScreen"
+        Background="#F7F8FC" FontFamily="Segoe UI, Microsoft YaHei UI" UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="48" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="10" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+    <Window.Icon>
+        <DrawingImage><DrawingImage.Drawing><DrawingGroup>
+            <GeometryDrawing Brush="#6D64D8" Geometry="M8,0 H24 Q32,0 32,8 V24 Q32,32 24,32 H8 Q0,32 0,24 V8 Q0,0 8,0"/>
+            <GeometryDrawing Geometry="M8,11 L16,7 L24,11 L24,21 L16,26 L8,21 Z M8,11 L16,16 L24,11 M16,16 L16,26">
+                <GeometryDrawing.Pen><Pen Brush="White" Thickness="1.8" LineJoin="Round"/></GeometryDrawing.Pen>
+            </GeometryDrawing>
+        </DrawingGroup></DrawingImage.Drawing></DrawingImage>
+    </Window.Icon>
+    <Window.Resources>
+        <Style x:Key="KeyboardFocus">
+            <Setter Property="Control.Template"><Setter.Value><ControlTemplate>
+                <Border BorderBrush="#6654AC" BorderThickness="1" CornerRadius="7" Margin="3"/>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Padding" Value="22,11"/><Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#7560BE"/><Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+                <Border x:Name="Surface" CornerRadius="8" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#6650AE"/></Trigger>
+                    <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Background" Value="#564297"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style TargetType="local:ModuleNavigationItem">
+            <Setter Property="GroupName" Value="Modules"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="MinHeight" Value="48"/>
+            <Setter Property="Padding" Value="13,11"/>
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#556781"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
+            <Setter Property="Icon" Value="M3,6 L10,2 L17,6 V14 L10,18 L3,14 Z M3,6 L10,10 L17,6 M10,10 V18"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="local:ModuleNavigationItem">
+                <Grid>
+                    <Border x:Name="Surface" CornerRadius="9" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Path Data="{TemplateBinding Icon}" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="20" Height="20" VerticalAlignment="Center"/>
+                            <ContentPresenter Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                        </Grid>
+                    </Border>
+                    <Border x:Name="SelectionMark" Background="#7965C8" Width="3" Height="19" HorizontalAlignment="Left" CornerRadius="2" Margin="1,0,0,0" Visibility="Collapsed"/>
+                </Grid>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#E9E9F6"/><Setter Property="Foreground" Value="#435575"/></Trigger>
+                    <Trigger Property="IsChecked" Value="True"><Setter TargetName="Surface" Property="Background" Value="#E3E1F6"/><Setter TargetName="Surface" Property="BorderBrush" Value="#CBC6EB"/><Setter Property="Foreground" Value="#5C47A0"/><Setter Property="FontWeight" Value="SemiBold"/><Setter TargetName="SelectionMark" Property="Visibility" Value="Visible"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style x:Key="CaptionButton" TargetType="Button">
+            <Setter Property="Width" Value="44"/><Setter Property="Height" Value="34"/>
+            <Setter Property="Margin" Value="1,0"/><Setter Property="Foreground" Value="#7D8499"/>
+            <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+                <Border x:Name="Surface" CornerRadius="7" Background="{TemplateBinding Background}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#ECEEF8"/><Setter Property="Foreground" Value="#343B56"/></Trigger>
+                    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#8D82D9"/><Setter TargetName="Surface" Property="BorderThickness" Value="1"/></Trigger>
+                    <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Background" Value="#DFE3F4"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style x:Key="CloseButton" TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+                <Border x:Name="Surface" CornerRadius="7" Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#E9596E"/><Setter Property="Foreground" Value="White"/></Trigger>
+                    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#8D82D9"/><Setter TargetName="Surface" Property="BorderThickness" Value="1"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+    </Window.Resources>
+    <Border x:Name="WindowFrame" BorderBrush="#DCE1EE" BorderThickness="1" Background="#F7F8FC">
+        <Grid><Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <Border Background="#FBFBFE" BorderBrush="#E9EBF3" BorderThickness="0,0,0,1">
+                <Grid Margin="18,0,7,0"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="27" Height="27" CornerRadius="8" Margin="0,0,10,0">
+                            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#8B70E1" Offset="0"/><GradientStop Color="#467FAB" Offset="1"/></LinearGradientBrush></Border.Background>
+                            <Path Data="M2,6 L9,2 L16,6 L16,14 L9,18 L2,14 Z M2,6 L9,10 L16,6 M9,10 L9,18" Stroke="White" StrokeThickness="1.3" Width="18" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="包迹" FontWeight="SemiBold" FontSize="14" Foreground="#303956" VerticalAlignment="Center"/>
+                        <TextBlock Text="PACKAGE TRACE" FontSize="9" Foreground="#9B9FB3" Margin="13,2,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Name="ModuleCaption" Text="安装包获取" FontSize="12" Foreground="#9297AD" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="预览版" Foreground="#9B9FB3" FontSize="10" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                        <Button Style="{StaticResource CaptionButton}" Click="MinimizeWindow" ToolTip="最小化" AutomationProperties.Name="最小化"><Path Data="M0,5 H10" Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1" Width="10" Height="10"/></Button>
+                        <Button x:Name="MaximizeButton" Style="{StaticResource CaptionButton}" Click="ToggleMaximize" ToolTip="最大化" AutomationProperties.Name="最大化"><Path x:Name="MaximizeGlyph" Data="M0.5,0.5 H9.5 V9.5 H0.5 Z" Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1" Width="11" Height="11"/></Button>
+                        <Button Style="{StaticResource CloseButton}" Click="CloseWindow" ToolTip="关闭" AutomationProperties.Name="关闭窗口"><Path Data="M1,1 L10,10 M10,1 L1,10" Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.1" Width="11" Height="11"/></Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Grid Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition Width="190"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Border BorderBrush="#DFE3F1" BorderThickness="0,0,1,0">
+                    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint=".4,1"><GradientStop Color="#F0ECFC" Offset="0"/><GradientStop Color="#F4F6FC" Offset=".6"/><GradientStop Color="#EAF5F7" Offset="1"/></LinearGradientBrush></Border.Background>
+                    <DockPanel Margin="12,25,12,20">
+                        <StackPanel DockPanel.Dock="Bottom"><TextBlock Text="本地工作空间" Foreground="#6B939C" FontSize="11"/><TextBlock Text="模块独立 · 文件本地保存" Foreground="#999FB5" FontSize="10" Margin="0,7,0,0"/><TextBlock Text="0.10.0 · 预览版" Foreground="#B0B3C7" FontSize="10" Margin="0,16,0,0"/></StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="取证工具集" FontFamily="Microsoft YaHei UI" FontSize="16" FontWeight="SemiBold" Foreground="#354765" Margin="10,0,0,6"/><TextBlock Text="YOUR LOCAL WORKBENCH" FontSize="8" Foreground="#9A96B4" Margin="10,0,0,30"/>
+                            <TextBlock Text="功能模块" Foreground="#999FB5" FontSize="10" Margin="10,0,0,10"/>
+
+                            <StackPanel Name="ModuleNavigation">
+                                <local:ModuleNavigationItem x:Name="AcquireNav" Content="安装包获取" Tag="package-acquire" Checked="SelectModule" IsChecked="True" AutomationProperties.Name="安装包获取"/>
+                                <local:ModuleNavigationItem x:Name="MobileNav" Content="手机取证" Tag="mobile-forensics" Checked="SelectModule" AutomationProperties.Name="手机取证" Icon="M6,2 H14 Q16,2 16,4 V16 Q16,18 14,18 H6 Q4,18 4,16 V4 Q4,2 6,2 Z M8,5 H12 M9,15 H11"/>
+                                <local:ModuleNavigationItem x:Name="TelegramNav" Content="TG 云取证" Tag="telegram-forensics" Checked="SelectModule" AutomationProperties.Name="TG 云取证" Icon="M2,8 L18,2 L14,18 L9,12 L2,8 Z M9,12 L18,2 M9,12 L8,17 L11,14"/>
+                            </StackPanel>
+                            <Border Height="1" Background="#DFE3EF" Margin="10,24,10,18"/><TextBlock Text="切换模块后&#10;采集任务继续运行" Foreground="#9AA0B5" FontSize="10" LineHeight="19" Margin="10,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <Grid Name="PackagePanel" Grid.Column="1"><w:WebView2 Name="Browser" DefaultBackgroundColor="#F7F8FC"/>
+                <acquire:BrowserWorkspace Name="WebWorkspace" Visibility="Collapsed"/>
+                <Border Name="StartupPanel" Background="#F7F8FC"><StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="480" Margin="28">
+                    <TextBlock Text="包迹" FontSize="28" FontWeight="SemiBold" Foreground="#615B9C" HorizontalAlignment="Center"/>
+                    <TextBlock Name="StartupStatus" Text="正在准备你的工作空间…" Margin="0,15,0,0" FontSize="13" Foreground="#8D93A8" TextAlignment="Center" TextWrapping="Wrap"/>
+                    <Button Name="RetryStartup" Content="重新连接" Style="{StaticResource PrimaryButton}" Click="RetryReady" Visibility="Collapsed" Margin="0,22,0,0" HorizontalAlignment="Center"/>
+                </StackPanel></Border>
+                </Grid><Grid Name="ModulePanels" Grid.Column="1" Visibility="Collapsed"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

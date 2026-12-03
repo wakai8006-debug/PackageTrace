@@ -1,0 +1,436 @@
+[
+  {
+    "index": 1,
+    "group": "HTTPS代理抓包",
+    "feature": "启动与停止",
+    "status": "已实现，部分自动实测",
+    "detail": "本地 HTTP/HTTPS、脚本、导出测试通过；手机、证书绑定等另行验收。"
+  },
+  {
+    "index": 2,
+    "group": "HTTPS代理抓包",
+    "feature": "HTTP 请求转发",
+    "status": "已实现，部分自动实测",
+    "detail": "本地 HTTP/HTTPS、脚本、导出测试通过；手机、证书绑定等另行验收。"
+  },
+  {
+    "index": 3,
+    "group": "HTTPS代理抓包",
+    "feature": "HTTPS 解密",
+    "status": "已实现，部分自动实测",
+    "detail": "本地 HTTP/HTTPS、脚本、导出测试通过；手机、证书绑定等另行验收。"
+  },
+  {
+    "index": 4,
+    "group": "HTTPS代理抓包",
+    "feature": "IP 地址 HTTPS 目标",
+    "status": "已实现，部分自动实测",
+    "detail": "本地 HTTP/HTTPS、脚本、导出测试通过；手机、证书绑定等另行验收。"
+  },
+  {
+    "index": 5,
+    "group": "HTTPS代理抓包",
+    "feature": "应用到电脑系统代理",
+    "status": "已实现，部分自动实测",
+    "detail": "保存旧值、仅在所写配置仍匹配时恢复；未实际改动使用者设置。 0.3.4：主工具栏“代理本机”可先勾选，代理就绪后自动接入。"
+  },
+  {
+    "index": 6,
+    "group": "HTTPS代理抓包",
+    "feature": "手机证书／代理接入",
+    "status": "直接下发与接入引导已实现",
+    "detail": "自动选设备；iPhone USB 配对与 MCInstall 下发、重复安装检查；Android 内置/复用 ADB、CER 传送回读校验、设置引导。电脑无需先导出；手机安装/完全信任与代理仍按系统确认。协议、状态与界面回归通过，尚未做真实手机安装测试。"
+  },
+  {
+    "index": 7,
+    "group": "HTTPS代理抓包",
+    "feature": "请求与响应详情",
+    "status": "原生实现",
+    "detail": "分页表、列排序、类型/方法/状态/PID/来源筛选；HTTP 解码正文搜索；分段文本/JSON/十六进制预览与完整字节导出。支持受限时保护的正则、排除及最多 12 个 AND/OR 组合条件；只影响显示。"
+  },
+  {
+    "index": 8,
+    "group": "HTTPS代理抓包",
+    "feature": "表格／分组与排序",
+    "status": "原生实现",
+    "detail": "表格 / URL 分组、排序、独立显示过滤；URL 树最多显示 2000 项。真实代理 UI 回归通过。"
+  },
+  {
+    "index": 9,
+    "group": "HTTPS代理抓包",
+    "feature": "列表搜索",
+    "status": "原生实现",
+    "detail": "分页表、列排序、类型/方法/状态/PID/来源筛选；HTTP 解码正文搜索；分段文本/JSON/十六进制预览与完整字节导出。支持受限时保护的正则、排除及最多 12 个 AND/OR 组合条件；只影响显示。"
+  },
+  {
+    "index": 10,
+    "group": "HTTPS代理抓包",
+    "feature": "采集过滤",
+    "status": "Go 核心已接入并实测",
+    "detail": "多条 URL 通配符/Go 正则、多选 HTTP 方法；支持采集中原子更新，非法配置保留旧值，采集范围按请求接收时确定。真实代理与 UI 已验证。"
+  },
+  {
+    "index": 11,
+    "group": "HTTPS代理抓包",
+    "feature": "删除／清空记录",
+    "status": "已实现，部分自动实测",
+    "detail": "本地 HTTP/HTTPS、脚本、导出测试通过；手机、证书绑定等另行验收。"
+  },
+  {
+    "index": 12,
+    "group": "HTTPS代理抓包",
+    "feature": "拦截脚本编辑与日志",
+    "status": "Go/Goja 兼容层已接入并实测",
+    "detail": "支持原脚本主要字段、二进制、多值头与日志；handleRequest 支持 HTTP/HTTPS URL 和方法改写，改写后的目标实际收到请求且原请求仍保存。URL/方法不可在响应阶段回改；Ace 全部编辑流程和未知宿主扩展仍未对齐。"
+  },
+  {
+    "index": 13,
+    "group": "HTTPS代理抓包",
+    "feature": "脚本启用／重置／按 URL 应用",
+    "status": "主要流程已接入并实测",
+    "detail": "保存/载入时保存脚本格式，恢复兼容默认模板，filterUrl() 数组范围，采集中启停/更新；Go 核心先验证后切换，记录版本。模板保持兼容接口，不包含原示例硬编码外部目标。"
+  },
+  {
+    "index": 14,
+    "group": "HTTPS代理抓包",
+    "feature": "HAR 导出",
+    "status": "已实现，部分自动实测",
+    "detail": "本地 HTTP/HTTPS、脚本、导出测试通过；手机、证书绑定等另行验收。"
+  },
+  {
+    "index": 15,
+    "group": "HTTPS代理抓包",
+    "feature": "响应正文单独导出／复制",
+    "status": "原生实现",
+    "detail": "分页表、列排序、类型/方法/状态/PID/来源筛选；HTTP 解码正文搜索；分段文本/JSON/十六进制预览与完整字节导出。支持受限时保护的正则、排除及最多 12 个 AND/OR 组合条件；只影响显示。"
+  },
+  {
+    "index": 16,
+    "group": "IOS数据流抓包",
+    "feature": "设备选择与无设备提示",
+    "status": "实现待真机验证",
+    "detail": "已有本地适配接口；不能据此判定真机兼容。 0.3.4：主工具栏内自动设备发现，搜索式 App 选择保留跨搜索勾选并按设备隔离，WebKit 自动发现页面。流程 UI 边界测试通过。"
+  },
+  {
+    "index": 17,
+    "group": "IOS数据流抓包",
+    "feature": "网卡包采集",
+    "status": "实现待真机验证",
+    "detail": "已有本地适配接口；不能据此判定真机兼容。"
+  },
+  {
+    "index": 18,
+    "group": "IOS数据流抓包",
+    "feature": "按 App／进程采集",
+    "status": "实现待真机验证",
+    "detail": "设备进程枚举、单进程选择、运行中变更范围及生效位置审计；接口契约与过滤测试通过，手机实测待验。 0.3.4：主工具栏内自动设备发现，搜索式 App 选择保留跨搜索勾选并按设备隔离，WebKit 自动发现页面。流程 UI 边界测试通过。"
+  },
+  {
+    "index": 19,
+    "group": "IOS数据流抓包",
+    "feature": "包表格与搜索",
+    "status": "原生实现",
+    "detail": "分页表、列排序、类型/方法/状态/PID/来源筛选；HTTP 解码正文搜索；分段文本/JSON/十六进制预览与完整字节导出。支持受限时保护的正则、排除及最多 12 个 AND/OR 组合条件；只影响显示。"
+  },
+  {
+    "index": 20,
+    "group": "IOS数据流抓包",
+    "feature": "包详情与二进制保存",
+    "status": "原生实现",
+    "detail": "分页表、列排序、类型/方法/状态/PID/来源筛选；HTTP 解码正文搜索；分段文本/JSON/十六进制预览与完整字节导出。支持受限时保护的正则、排除及最多 12 个 AND/OR 组合条件；只影响显示。"
+  },
+  {
+    "index": 21,
+    "group": "IOS数据流抓包",
+    "feature": "删除与清空",
+    "status": "实现待真机验证",
+    "detail": "已有本地适配接口；不能据此判定真机兼容。"
+  },
+  {
+    "index": 22,
+    "group": "IOS数据流抓包",
+    "feature": "PCAP 导出",
+    "status": "实现待真机验证",
+    "detail": "已有本地适配接口；不能据此判定真机兼容。"
+  },
+  {
+    "index": 23,
+    "group": "IOS数据流抓包",
+    "feature": "停止／切页清理",
+    "status": "实现待真机验证",
+    "detail": "已有本地适配接口；不能据此判定真机兼容。"
+  },
+  {
+    "index": 24,
+    "group": "数据流暴力抓包",
+    "feature": "设备枚举",
+    "status": "已实现，部分自动实测",
+    "detail": "枚举与自有 TLS 客户进程 OpenSSL 读写已通过；其他手机/库待验。 0.3.4：主工具栏内自动设备发现，搜索式 App 选择保留跨搜索勾选并按设备隔离，WebKit 自动发现页面。流程 UI 边界测试通过。"
+  },
+  {
+    "index": 25,
+    "group": "数据流暴力抓包",
+    "feature": "进程选择",
+    "status": "已实现，部分自动实测",
+    "detail": "枚举与自有 TLS 客户进程 OpenSSL 读写已通过；其他手机/库待验。 0.3.4：主工具栏内自动设备发现，搜索式 App 选择保留跨搜索勾选并按设备隔离，WebKit 自动发现页面。流程 UI 边界测试通过。"
+  },
+  {
+    "index": 26,
+    "group": "数据流暴力抓包",
+    "feature": "开始／停止注入采集",
+    "status": "已实现，部分自动实测",
+    "detail": "枚举与自有 TLS 客户进程 OpenSSL 读写已通过；其他手机/库待验。"
+  },
+  {
+    "index": 27,
+    "group": "数据流暴力抓包",
+    "feature": "TLS 明文 Hook",
+    "status": "已实现，部分自动实测",
+    "detail": "枚举与自有 TLS 客户进程 OpenSSL 读写已通过；其他手机/库待验。"
+  },
+  {
+    "index": 28,
+    "group": "数据流暴力抓包",
+    "feature": "多 TLS 库兼容",
+    "status": "部分实现",
+    "detail": "按 API ABI 分别适配，Rustls/静态链接无导出不宣称通用支持；需逐库验证。"
+  },
+  {
+    "index": 29,
+    "group": "数据流暴力抓包",
+    "feature": "会话、地址、方向与正文显示",
+    "status": "部分实现",
+    "detail": "OpenSSL/WolfSSL/GnuTLS/NSPR 的已导出 socket getter 映射本地及远端地址/端口；双向区分、连接编号及取值依据保留。自有 OpenSSL 双连接实测通过；其他库待验证，不支持的路径明确显示未取得。"
+  },
+  {
+    "index": 30,
+    "group": "数据流暴力抓包",
+    "feature": "条件搜索／关联会话",
+    "status": "原生实现",
+    "detail": "分页表、列排序、类型/方法/状态/PID/来源筛选；HTTP 解码正文搜索；分段文本/JSON/十六进制预览与完整字节导出。支持受限时保护的正则、排除及最多 12 个 AND/OR 组合条件；只影响显示。"
+  },
+  {
+    "index": 31,
+    "group": "数据流暴力抓包",
+    "feature": "删除／清空与 JSON 导出",
+    "status": "已实现，部分自动实测",
+    "detail": "原生 JSON 保存，附加 JSONL；删除 / 清空只影响视图，原始片段保留。"
+  },
+  {
+    "index": 32,
+    "group": "数据流暴力抓包",
+    "feature": "iOS 证书绑定处理相关接口",
+    "status": "未迁移保留接口",
+    "detail": "原程序此接口没有现行可见 UI 入口；未复制原有有缺陷的通用脚本。"
+  },
+  {
+    "index": 33,
+    "group": "HTTPS暴力抓包",
+    "feature": "设备与接入说明",
+    "status": "实现待真机验证",
+    "detail": "按服务、设备、配对、开发者模式、描述文件、镜像展示下一步。iOS 17.4+ 自建进程内 USB 隧道；17.0–17.3 连接已有隧道或在具备管理员权限/驱动时自建。通道测试及异常释放有模拟回归，硬件待验。"
+  },
+  {
+    "index": 34,
+    "group": "HTTPS暴力抓包",
+    "feature": "诊断描述文件检查／安装",
+    "status": "实现待真机验证",
+    "detail": "开始时串联检查与准备；已安装跳过，已导入文件跨设备复用并直接 USB 下发。首次 Apple 下载需登录，导入一次。格式/用途/缓存哈希校验，拒绝 HTML 和不相关配置；模拟安装顺序测试通过，真机未验。"
+  },
+  {
+    "index": 35,
+    "group": "HTTPS暴力抓包",
+    "feature": "HTTP 诊断事件采集",
+    "status": "实现待真机验证",
+    "detail": "OS trace、必需 HTTP Instrumentation 与 HAR 分类组装已接入；仅验证合成分片，待真机。"
+  },
+  {
+    "index": 36,
+    "group": "HTTPS暴力抓包",
+    "feature": "多 App 选择",
+    "status": "实现待真机验证",
+    "detail": "最多 5 个 PID、去重与输入校验，在写入原始日志前限制所选进程；过滤与分片隔离已自动验证。 0.3.4：主工具栏内自动设备发现，搜索式 App 选择保留跨搜索勾选并按设备隔离，WebKit 自动发现页面。流程 UI 边界测试通过。"
+  },
+  {
+    "index": 37,
+    "group": "HTTPS暴力抓包",
+    "feature": "请求列表、分组、详情与搜索",
+    "status": "原生实现",
+    "detail": "分页表、列排序、类型/方法/状态/PID/来源筛选；HTTP 解码正文搜索；分段文本/JSON/十六进制预览与完整字节导出。支持受限时保护的正则、排除及最多 12 个 AND/OR 组合条件；只影响显示。"
+  },
+  {
+    "index": 38,
+    "group": "HTTPS暴力抓包",
+    "feature": "删除、清空、HAR 导出与停止",
+    "status": "实现待真机验证",
+    "detail": "OS trace、必需 HTTP Instrumentation 与 HAR 分类组装已接入；仅验证合成分片，待真机。"
+  },
+  {
+    "index": 39,
+    "group": "Webkit抓包",
+    "feature": "iOS／Android 连接引导",
+    "status": "iOS 完整组件已接入，Android 仍为基础面板",
+    "detail": "复用 1162 个原 WebKit 资源，恢复完整标签栏；iOS 按系统版本选择内置协议。原始 Target/Worker 消息与异步事件留存，导出进入任务目录。原始封套、前端与导出回归通过；新于 18.4 的协议新增部分与真实设备结果仍有边界。Android 完整 DevTools 前端未迁入。"
+  },
+  {
+    "index": 40,
+    "group": "Webkit抓包",
+    "feature": "设备监听与选择",
+    "status": "USBMux / ADB 原生事件订阅已接入",
+    "detail": "复用可用 ADB，监听 track-devices-l；iOS 监听 USBMux Listen。插拔和授权状态更新设备选择；监听中断显示状态并自动重连，退出清理订阅。已测 ADB 真实帧协议、USBMux SDK 边界及 UI 自动更新，未逐机验收。"
+  },
+  {
+    "index": 41,
+    "group": "Webkit抓包",
+    "feature": "页面发现与选择",
+    "status": "iOS 完整组件已接入，Android 仍为基础面板",
+    "detail": "复用 1162 个原 WebKit 资源，恢复完整标签栏；iOS 按系统版本选择内置协议。原始 Target/Worker 消息与异步事件留存，导出进入任务目录。原始封套、前端与导出回归通过；新于 18.4 的协议新增部分与真实设备结果仍有边界。Android 完整 DevTools 前端未迁入。"
+  },
+  {
+    "index": 42,
+    "group": "Webkit抓包",
+    "feature": "iOS Inspector",
+    "status": "iOS 完整组件已接入，Android 仍为基础面板",
+    "detail": "复用 1162 个原 WebKit 资源，恢复完整标签栏；iOS 按系统版本选择内置协议。原始 Target/Worker 消息与异步事件留存，导出进入任务目录。原始封套、前端与导出回归通过；新于 18.4 的协议新增部分与真实设备结果仍有边界。Android 完整 DevTools 前端未迁入。"
+  },
+  {
+    "index": 43,
+    "group": "Webkit抓包",
+    "feature": "Android Inspector",
+    "status": "iOS 完整组件已接入，Android 仍为基础面板",
+    "detail": "复用 1162 个原 WebKit 资源，恢复完整标签栏；iOS 按系统版本选择内置协议。原始 Target/Worker 消息与异步事件留存，导出进入任务目录。原始封套、前端与导出回归通过；新于 18.4 的协议新增部分与真实设备结果仍有边界。Android 完整 DevTools 前端未迁入。"
+  },
+  {
+    "index": 44,
+    "group": "Webkit抓包",
+    "feature": "Network/DOM/Console 等调试面板",
+    "status": "iOS 完整组件已接入，Android 仍为基础面板",
+    "detail": "复用 1162 个原 WebKit 资源，恢复完整标签栏；iOS 按系统版本选择内置协议。原始 Target/Worker 消息与异步事件留存，导出进入任务目录。原始封套、前端与导出回归通过；新于 18.4 的协议新增部分与真实设备结果仍有边界。Android 完整 DevTools 前端未迁入。"
+  },
+  {
+    "index": 45,
+    "group": "Webkit抓包",
+    "feature": "切换页面与停止服务",
+    "status": "iOS 完整组件已接入，Android 仍为基础面板",
+    "detail": "复用 1162 个原 WebKit 资源，恢复完整标签栏；iOS 按系统版本选择内置协议。原始 Target/Worker 消息与异步事件留存，导出进入任务目录。原始封套、前端与导出回归通过；新于 18.4 的协议新增部分与真实设备结果仍有边界。Android 完整 DevTools 前端未迁入。"
+  },
+  {
+    "index": 46,
+    "group": "公共能力",
+    "feature": "首页导航和五个抓包模块",
+    "status": "已实现本地替代",
+    "detail": "使用包迹模块协议、任务存储、教程与宿主文件导出。"
+  },
+  {
+    "index": 47,
+    "group": "公共能力",
+    "feature": "登录／注册／重置密码",
+    "status": "不纳入取证功能",
+    "detail": "按本次需求移除商业账号、登录和套餐入口，不启动原程序或调用其账号服务。"
+  },
+  {
+    "index": 48,
+    "group": "公共能力",
+    "feature": "自动登录／历史账户",
+    "status": "不纳入取证功能",
+    "detail": "按本次需求移除商业账号、登录和套餐入口，不启动原程序或调用其账号服务。"
+  },
+  {
+    "index": 49,
+    "group": "公共能力",
+    "feature": "激活、套餐等级、过期提示",
+    "status": "不纳入取证功能",
+    "detail": "按本次需求移除商业账号、登录和套餐入口，不启动原程序或调用其账号服务。"
+  },
+  {
+    "index": 50,
+    "group": "公共能力",
+    "feature": "注销",
+    "status": "不纳入取证功能",
+    "detail": "按本次需求移除商业账号、登录和套餐入口，不启动原程序或调用其账号服务。"
+  },
+  {
+    "index": 51,
+    "group": "公共能力",
+    "feature": "接入教程与模块版本",
+    "status": "原生实现",
+    "detail": "本地教程与版本信息；不包含原公告、宣传及更新服务。"
+  },
+  {
+    "index": 52,
+    "group": "公共能力",
+    "feature": "中英文切换",
+    "status": "部分实现",
+    "detail": "目前中文工作台，未迁移英文界面。"
+  },
+  {
+    "index": 53,
+    "group": "公共能力",
+    "feature": "本地配置与工作目录",
+    "status": "已实现本地替代",
+    "detail": "使用包迹模块协议、任务存储、教程与宿主文件导出。"
+  },
+  {
+    "index": 54,
+    "group": "公共能力",
+    "feature": "文件对话框、剪贴板与目录打开",
+    "status": "已实现本地替代",
+    "detail": "使用包迹模块协议、任务存储、教程与宿主文件导出。"
+  },
+  {
+    "index": 55,
+    "group": "公共能力",
+    "feature": "使用事件记录",
+    "status": "已实现本地替代",
+    "detail": "使用包迹模块协议、任务存储、教程与宿主文件导出。"
+  },
+  {
+    "index": 56,
+    "group": "公共能力",
+    "feature": "窗口退出",
+    "status": "已实现本地替代",
+    "detail": "使用包迹模块协议、任务存储、教程与宿主文件导出。"
+  },
+  {
+    "index": 57,
+    "group": "保留接口",
+    "feature": "iOS 文件与崩溃报告管理",
+    "status": "辅助操作已接入",
+    "detail": "报告列表、整理待处理报告、读取保存、文本查看与单文件删除分开提供。原件哈希和操作报告留存；设备边界为模拟，文本预览 1 MiB / 单文件读取 64 MiB。"
+  },
+  {
+    "index": 58,
+    "group": "保留接口",
+    "feature": "iOS App 与沙盒管理",
+    "status": "设备辅助操作已补齐入口与通道",
+    "detail": "新增启动/终止 App、Documents 写入/删除、可访问沙盒候选列表；保留安装/卸载/读取。按 Bundle ID 选择，文件删除/空目录和异常留档有测试；设备边界为模拟，未宣称全型号同等行为。"
+  },
+  {
+    "index": 59,
+    "group": "保留接口",
+    "feature": "开发者模式、镜像、无线与设备操作",
+    "status": "已接入（有边界）",
+    "detail": "新增无线状态读取，写开关后读回核对；既有开发者模式、镜像、重启/改名保留。设备权限与通道仍以实际结果为准。"
+  },
+  {
+    "index": 60,
+    "group": "保留接口",
+    "feature": "描述文件管理",
+    "status": "列表/安装/移除接口已实现，真机待验",
+    "detail": "已接入原三项对应操作：profiles、profile-install、profile-remove；仍是包迹独立实现，不是原 Go 方法复用。专用描述文件列表操作界面与原流程存在差异，手机确认不能以接口返回替代。"
+  },
+  {
+    "index": 61,
+    "group": "保留接口",
+    "feature": "本机截图文件整理",
+    "status": "原独立整理流程未接入",
+    "detail": "本网络模块未对应接入原 PcFile.ListPCDir、RenameScreenshot、DeleteScreenshot 工作流。包迹手机取证模块的会话管理不能自动计为这些原接口已复用。原样本中属于保留接口，不等于五种采集入口必经步骤。"
+  },
+  {
+    "index": 62,
+    "group": "保留接口",
+    "feature": "目录配置、Android CA 与 Inspector 额外控制",
+    "status": "部分实现",
+    "detail": "Android CA 已直接传送、回读校验并引导手机确认。原监控/PCAP/截图三类目录的独立读取/设置未对应接入，当前使用模块工作空间。EnableIosInspector、StartAndroidHttpsListener 额外保留接口也未完整对应，不应算为现有常用 Inspector 面板已覆盖。"
+  }
+]

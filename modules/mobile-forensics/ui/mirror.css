@@ -1,0 +1,96 @@
+/* Screen dimensions and capture coordinates use the same scrcpy video space. */
+:root { --mirror-height: clamp(680px, calc(100vh - 220px), 1080px); }
+header { height:108px; padding-top:15px; padding-bottom:15px; }
+main { padding-top:18px; }
+.connection { padding-top:12px; padding-bottom:12px; }
+.tabs { margin-top:18px; margin-bottom:15px; }
+.header-art { transform:scale(.65); transform-origin:right center; }
+.capture-grid { grid-template-columns:minmax(220px, 240px) minmax(0, 1fr); align-items:start; }
+.controls { position:sticky; top:16px; }
+.controls .modes { grid-template-columns:1fr; }
+.controls .modes button { padding:13px; }
+.mirror { --screen-ratio:.5625; padding:24px; min-width:0; container-type:inline-size; container-name:phone-preview; }
+.mirror[data-display-size="standard"] { --mirror-height:clamp(440px, calc(100vh - 430px), 840px); }
+.mirror[data-display-size="large"] { --mirror-height:clamp(680px, calc(100vh - 220px), 1080px); }
+.mirror[data-display-size="extra"] { --mirror-height:clamp(880px, calc(100vh - 120px), 1320px); }
+.mirror .section-title { margin-bottom:15px; }
+.mirror .section-title .pill { margin-left:auto; }
+.mirror .section-title button { margin-left:0; }
+.mirror-toolbar { display:flex; flex-wrap:wrap; align-items:end; gap:10px; margin-bottom:18px; }
+.quality-label { flex:1; max-width:185px; font-size:10px; }
+.display-size-label { width:104px; font-size:10px; }
+.quality-label select, .display-size-label select { padding:8px 10px; font-size:11px; }
+.mirror-toolbar>button { min-height:35px; }
+.mirror-body { display:grid; grid-template-columns:minmax(0, calc(var(--mirror-height) * var(--screen-ratio))) 232px; justify-content:center; gap:28px; align-items:start; align-content:start; }
+.mirror-stage {
+  width:min(100%, calc(var(--mirror-height) * var(--screen-ratio)));
+  aspect-ratio:var(--screen-ratio);
+  height:auto; min-width:0; margin:0 auto; position:relative; overflow:hidden;
+  background:radial-gradient(ellipse at 50% 30%, #29324a, #171d2c 80%);
+  border-radius:10px; box-shadow:0 6px 24px #27304818;
+}
+.mirror-stage canvas { display:block; position:absolute; inset:0; width:100%; height:100%; max-width:none; max-height:none; touch-action:none; background:#000; cursor:default; }
+.mirror-stage canvas.can-control { cursor:crosshair; }
+.mirror-stage canvas:focus-visible { outline:2px solid #bdb2f0; outline-offset:-2px; }
+.mirror-empty { position:absolute; inset:0; color:#a7b0ca; text-align:center; display:flex; justify-content:center; align-items:center; flex-direction:column; padding:18px; gap:17px; }
+.mirror-empty svg { color:#b8a9ed; flex-shrink:0; }
+.mirror-empty b { font-weight:500; font-size:14px; }
+.mirror-empty p { font-size:11px; color:#98a4bd; margin:0; line-height:1.8; }
+/* The phone determines the row height; expanded controls must not stretch it. */
+.mirror-actions { background:#f8f9fd; border:1px solid #e9ecf5; border-radius:14px; padding:20px; min-width:0; min-height:0; align-self:stretch; contain:size; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#c9c2e1 transparent; }
+.mirror-meta { display:flex; flex-direction:column; align-items:start; gap:18px; color:#7f8ba3; font-size:12px; line-height:1.8; }
+.mirror-meta>span { overflow-wrap:anywhere; }
+.mirror-meta .checkbox { font-size:12px; min-height:32px; }
+.phone-keys { display:grid; gap:22px; padding-top:18px; margin-top:18px; border-top:1px solid #e5e8f2; }
+.phone-key-group>span { display:block; font-size:12px; color:#79869d; margin-bottom:10px; }
+.phone-key-group>div { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.phone-keys button { min-height:42px; padding:10px 8px; font-size:12px; white-space:nowrap; }
+.phone-key-wide { grid-column:1 / -1; }
+.mirror-text { display:flex; flex-direction:column; gap:12px; margin-top:18px; }
+.mirror-text input { width:100%; min-height:44px; font-size:12px; padding:11px; }
+.mirror-text button { min-height:42px; font-size:12px; padding:10px 8px; }
+.mirror-hint { font-size:11px; color:#8995a9; line-height:1.9; margin:22px 0 0; }
+.pill.is-live { color:#35897d; border-color:#c6e8df; background:#eefaf6; }
+.pill.is-live:before { content:''; display:inline-block; width:5px; height:5px; background:#54aa96; border-radius:50%; margin-right:5px; }
+.saved-results { margin-top:18px; }
+.saved-results .preview { min-height:180px; }
+.saved-results .preview-area { min-height:150px; }
+.saved-results .empty-icon { font-size:26px; margin-bottom:7px; }
+body.mirror-open { overflow:hidden; }
+.mirror.expanded { position:fixed; z-index:20; inset:12px; display:flex; flex-direction:column; box-shadow:0 18px 80px #20273d50; }
+.mirror.expanded>.section-title, .mirror.expanded>.mirror-toolbar { flex-shrink:0; }
+.mirror.expanded .mirror-body { flex:1; min-height:0; grid-template-columns:minmax(0, calc(var(--mirror-height) * var(--screen-ratio))) 232px; overflow:auto; }
+.mirror.landscape .mirror-body { grid-template-columns:1fr; }
+.mirror.landscape .mirror-actions { contain:none; align-self:start; max-height:min(360px,40vh); }
+.mirror.landscape .phone-keys { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:1080px) {
+  .capture-grid { grid-template-columns:220px minmax(0,1fr); gap:12px; }
+  .card { padding:16px; }
+}
+@media(max-width:880px) {
+  .capture-grid { grid-template-columns:1fr; }
+  .controls { position:static; }
+  .controls .modes { grid-template-columns:repeat(4,1fr); }
+  .mirror { grid-row:1; }
+}
+@media(max-width:480px) {
+  main { padding:12px; }
+  .mirror-body, .mirror.expanded .mirror-body { grid-template-columns:1fr; }
+  .mirror-actions { margin-top:4px; contain:none; align-self:start; max-height:min(360px,40vh); }
+  .mirror-meta { flex-direction:row; justify-content:space-between; flex-wrap:wrap; }
+  .mirror-text { flex-direction:row; }
+  .mirror-text input { flex:1; min-width:0; }
+  .mirror-text button { padding:8px; }
+  .controls .modes { grid-template-columns:1fr 1fr; }
+  .mirror.landscape .mirror-actions { display:flex; flex-direction:column; }
+}
+/* Preserve the phone image on narrow panels instead of squeezing it beside controls. */
+@container phone-preview (max-width:660px) {
+  .mirror-body, .mirror.expanded .mirror-body { grid-template-columns:1fr; gap:24px; }
+  .mirror-actions { width:100%; max-width:580px; justify-self:center; contain:none; align-self:start; max-height:min(360px,40vh); }
+  .phone-keys, .mirror.landscape .phone-keys { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+  .mirror-meta { flex-direction:row; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+}
+@container phone-preview (max-width:350px) {
+  .phone-keys, .mirror.landscape .phone-keys { grid-template-columns:1fr; }
+}

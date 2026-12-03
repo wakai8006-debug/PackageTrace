@@ -1,0 +1,66 @@
+{
+  "moduleId": "network.forensics",
+  "version": "0.3.6-alpha.1",
+  "implementation": "Go/Goja proxy rules and script compatibility core; Python collectors and module service; PackageTrace JavaScript UI",
+  "referenceArchive": "sniffmaster-20250716-win-x86_64.zip",
+  "referenceExeSha256": "73374b9da4e4df1e691580f92e9ae8623e4bec2cc5c00afe7d1c333a457b0ecf",
+  "originalGoSourceAvailable": false,
+  "originalServerSourceAvailable": false,
+  "originalBinaryBundled": false,
+  "legacyReferenceFileMayRemain": false,
+  "legacyReferenceRequired": false,
+  "nativeModuleProtocol": "local-http-stdio-v1",
+  "references": [
+    "https://docs.mitmproxy.org/stable/",
+    "https://frida.re/docs/javascript-api/",
+    "https://github.com/doronz88/pymobiledevice3",
+    "https://github.com/doronz88/harlogger",
+    "https://developer.apple.com/feedback-assistant/profiles-and-logs/",
+    "https://doronz88.github.io/pymobiledevice3/guides/ios17-tunnels/",
+    "https://www.wolfssl.com/documentation/manuals/wolfssl/group__IO.html",
+    "https://www.gnutls.org/manual/html_node/Core-TLS-API.html",
+    "https://support.apple.com/102390",
+    "https://developer.android.com/reference/android/security/KeyChain#createInstallIntent()",
+    "https://github.com/dop251/goja",
+    "https://pkg.go.dev/regexp",
+    "https://github.com/WebKit/WebKit/tree/main/Source/WebInspectorUI/UserInterface"
+  ],
+  "notes": [
+    "harlogger is a protocol research reference, not an imported or bundled dependency.",
+    "Phone-dependent functions require separate device acceptance; packaging is not device acceptance.",
+    "No original license checks or account services are bypassed.",
+    "Native PackageTrace UI and collectors only; no original window, login, advertising or reference executable is distributed.",
+    "Five named workspaces and acquisition channel choices follow SniffMaster. Equivalent channel implementation is not full source restoration or full feature/device parity.",
+    "0.3.6 adds USBMux Listen / ADB track-devices-l subscriptions and a bounded multi-file input/drop queue; phone operations are individually recorded, SDK boundaries and self-owned transports tested."
+  ],
+  "migration": {
+    "goCore": "engine-go",
+    "componentProtocol": "private JSONL stdio",
+    "implemented": [
+      "multi-rule capture filtering",
+      "SniffMaster script field compatibility",
+      "live proxy rules and script configuration",
+      "request URL/method rewriting",
+      "pinned public-upstream WebKit inspector + raw protocol transport",
+      "device auxiliary operations and result selectors",
+      "116-entry RPC migration ledger"
+    ],
+    "pythonRetained": [
+      "mitmproxy transport",
+      "iOS device collectors",
+      "Frida transport",
+      "evidence store",
+      "local module host"
+    ],
+    "originalGoBackendReused": false
+  },
+  "reusedComponents": [
+    {
+      "name": "WebKit WebInspector public upstream",
+      "sourceLock": "tools/webkit-sources.lock.json",
+      "generatedBy": "tools/fetch-webkit.py",
+      "adapter": "inspector-adapter",
+      "sampleExtractedBundleDistributed": false
+    }
+  ]
+}

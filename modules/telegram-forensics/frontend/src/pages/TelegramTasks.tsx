@@ -1,0 +1,42 @@
+import {useEffect,useRef,useState} from 'react'
+import {Link,useSearchParams} from 'react-router-dom'
+import {api} from '../lib/api'
+import {retentionActive,retentionLabels} from './TelegramRetention'
+import TaskHealth from '../TaskHealth'
+
+const active=['checking','downloading','waiting','stopping','retrying']
+const labels:Record<string,string>={queued:'排队中',running:'正在采集',cancelled:'已暂停',done:'已结束 · 请核对',error:'需处理',checking:'检查范围',downloading:'正在保存',waiting:'等待下一轮',retrying:'等待重试',stopping:'正在暂停',paused:'已暂停'}
+const modes:Record<string,string>={new:'新增同步',history:'历史复查',media_retry:'补齐附件',selected:'选定消息留存',acquisition:'范围采集'}
+const bytes=(n:number)=>`${(n/1024/1024/1024).toFixed(1)} GB`
+export default function TelegramTasks(){
+  const [sp,setSp]=useSearchParams(),account=sp.get('name')||'',focus=sp.get('job')||''
+  const [data,setData]=useState<any>(null),[error,setError]=useState(''),[busy,setBusy]=useState('')
+  const [filter,setFilter]=useState('active'),[limit,setLimit]=useState(30)
+  const setAccount=(id:string)=>setSp(id?{name:id}:{})
+  const alive=useRef(true),reading=useRef(false)
+  async function read(){if(reading.current)return;reading.current=true;try{const r=await api.tgTaskCenter();if(alive.current)setData(r)}catch(e:any){if(alive.current)setError(e.message)}finally{reading.current=false}}
+  useEffect(()=>{alive.current=true;void read();const timer=window.setInterval(read,3000);return()=>{alive.current=false;window.clearInterval(timer)}},[])
+  useEffect(()=>{if(focus)setFilter('all')},[focus])
+  async function action(key:string,fn:()=>Promise<any>){setBusy(key);setError('');try{await fn();await read()}catch(e:any){if(alive.current)setError(e.message)}finally{if(alive.current)setBusy('')}}
+  const accounts:any[]=data?.accounts||[],jobs:any[]=data?.jobs||[],syncs:any[]=data?.syncs||[]
+  const acct=(id:string)=>accounts.find(a=>a.account_id===id)
+  const title=(id:string)=>`${acct(id)?.display_name||id} · ${acct(id)?.case_id||''}`
+  const scoped=(r:any)=>!account||r.account_id===account
+  const waiting=(r:any)=>(data?.scheduler?.items||[]).find((q:any)=>q.account_id===r.account_id&&q.state==='queued')
+  const matches=(state:string)=>filter==='all'||(filter==='active'?['queued','running',...active,...retentionActive].includes(state):['error','cancelled','paused'].includes(state))
+  const shownRetention=(data?.retentions||[]).filter((r:any)=>scoped(r)&&matches(r.state))
+  const shown=jobs.filter(j=>scoped(j)&&matches(j.status)), shownSync=syncs.filter(s=>scoped(s)&&matches(s.state))
+  return <section className="tg-tasks" aria-label="TG 任务中心"><div className="tg-mode-heading"><div><span className="tg-mode-kicker">后台任务 · 案件与身份隔离</span><h2>任务中心</h2><p>同一登录身份依次连接，不同身份按并行上限运行。切换页面不停止任务，退出后需手动继续。</p></div><Link className="tg-action" to="/telegram/storage">查看存储占用</Link></div>
+    <div className="tg-task-toolbar"><label>账号范围<select aria-label="任务账号范围" value={account} onChange={e=>{setAccount(e.target.value);setLimit(30)}}><option value="">全部案件账号</option>{accounts.map(a=><option key={a.account_id} value={a.account_id}>{title(a.account_id)}</option>)}</select></label><label>显示任务<select aria-label="任务状态筛选" value={filter} onChange={e=>{setFilter(e.target.value);setLimit(30)}}><option value="active">运行与等待中</option><option value="attention">已暂停 / 需处理</option><option value="all">全部记录</option></select></label><label>不同身份同时采集<select aria-label="后台并行上限" value={data?.scheduler?.parallel||2} disabled={!!busy||!data} onChange={e=>action('parallel',()=>api.tgTaskParallel(Number(e.target.value)))}>{[1,2,3,4].map(n=><option key={n} value={n}>{n} 个</option>)}</select></label><button className="tg-action" disabled={!!busy} onClick={read}>刷新任务</button></div>
+    <p className="tg-footnote">降低上限后，已运行任务完成或暂停后再释放名额；等待下轮检查和限流倒计时不占采集名额。账号授权与手动浏览仍按身份互斥。</p>
+    {error&&<p role="alert" className="tg-notice error">{error}</p>}
+    <div className="tg-task-summary"><span>{jobs.filter(j=>scoped(j)&&j.status==='queued').length} 项排队</span><span>{jobs.filter(j=>scoped(j)&&j.status==='running').length} 项采集</span><span>{syncs.filter(s=>scoped(s)&&(s.state==='waiting'||s.state==='retrying')).length} 项定时等待</span><span>{jobs.filter(j=>scoped(j)&&j.status==='error').length} 项任务异常</span></div>
+    {account&&data?.storage?.filter((s:any)=>s.account_id===account).map((s:any)=><p className="tg-footnote" key={s.account_id}>该账号所在磁盘可用 {bytes(s.free_bytes)} / 总计 {bytes(s.total_bytes)}。<Link to="/telegram/storage">查看案件实际占用与保存预算 →</Link></p>)}
+    {data?.problems?.filter(scoped).map((p:any)=><p className="tg-notice error" key={p.account_id}>{title(p.account_id)}：{p.message}</p>)}
+    <TaskHealth data={data} account={account}/>
+    <div className="tg-task-list">{shownRetention.map((r:any)=><article className="tg-task-card" key={'retention'+r.account_id}><div className="tg-task-title"><div><h3>消息变化持续留存</h3><p>{title(r.account_id)}</p></div><span className="tg-sync-state">{retentionLabels[r.state]||r.state}</span></div><p>{r.message}</p><p className="tg-footnote">{r.dialog_ids.length} 个会话 · {r.events||0} 项已留存变化 · 最后检查 {r.last_checked_at?new Date(r.last_checked_at).toLocaleString():'尚未检查'}</p><div className="tg-sync-actions">{retentionActive.includes(r.state)&&<button className="tg-action" disabled={!!busy||r.state==='stopping'} onClick={()=>action(r.account_id,()=>api.tgRetentionStop(r.account_id))}>暂停持续留存</button>}<Link to={`/telegram/retention?name=${r.account_id}`}>查看范围与事件 →</Link></div></article>)}{shownSync.map(s=><article className="tg-task-card" key={'sync'+s.account_id}><div className="tg-task-title"><div><h3>{modes[s.mode]||'同步任务'} · {s.continuous?'持续':'单次'}</h3><p>{title(s.account_id)}</p></div><span className="tg-sync-state">{waiting(s)?'排队中':labels[s.state]||s.state}</span></div><p>{waiting(s)?.reason||s.message}</p>{s.next_at>0&&<p>计划继续：{new Date(s.next_at*1000).toLocaleString()}</p>}{s.error&&<p className="tg-notice error">{s.error}</p>}<p className="tg-footnote">{s.dialog_ids?.length||0} 个会话 · 已完成 {s.batches||0} 个批次 · {s.media?'按设置保存附件':'仅文字与媒体信息'}</p><div className="tg-sync-actions">{active.includes(s.state)?<button className="tg-action" disabled={!!busy||s.state==='stopping'} onClick={()=>action(s.account_id,()=>api.tgSyncStop(s.account_id))}>暂停此同步</button>:<button className="tg-action tg-primary" disabled={!!busy} onClick={()=>action(s.account_id,()=>api.tgSyncResume(s.account_id))}>{['paused','error'].includes(s.state)?'继续此同步':'再次执行此范围'}</button>}<Link to={`/telegram/data?name=${s.account_id}`}>查看范围与批次 →</Link></div></article>)}
+    {shown.slice(0,limit).map(j=><article className={`tg-task-card ${focus===j.job_id?'focused':''}`} key={j.job_id} data-job-id={j.job_id}><div className="tg-task-title"><div><h3>{modes[j.mode]||'范围采集'}{j.managed_by==='sync'?' · 同步子任务':''}</h3><p>{title(j.account_id)}</p></div><span className="tg-sync-state">{labels[j.status]||j.status}</span></div><p>{j.wait_reason||j.progress?.label||'等待状态更新'}{j.cancel_requested&&['queued','running'].includes(j.status)?' · 正在暂停并保留已取得内容':''}</p>{j.status==='running'&&<progress aria-label="采集阶段进度" value={Number(j.progress?.percent)||0} max={100}/>}{j.error&&<p className="tg-notice error">{j.error}</p>}{j.assessment==='needs_review'&&<p className="tg-notice error">本批次存在未取得或失败项目，请核对请求范围。</p>}{j.media_errors>0&&<p className="tg-notice error">有 {j.media_errors} 项附件失败，请查看批次核对报告。</p>}<p className="tg-footnote">{j.created_at?new Date(j.created_at).toLocaleString():''} · {j.job_id}{j.retry_of?' · 重试自 '+j.retry_of.slice(0,8):''}</p><div className="tg-sync-actions">{['queued','running'].includes(j.status)?<button className="tg-action" disabled={!!busy||j.cancel_requested} onClick={()=>action(j.job_id,()=>api.tgTaskAction(j.account_id,j.job_id,'pause'))}>暂停此任务</button>:j.managed_by!=='sync'&&<button className="tg-action" disabled={!!busy} onClick={()=>action(j.job_id,()=>api.tgTaskAction(j.account_id,j.job_id,'retry'))}>按原范围重试</button>}{j.acquisition_id&&<Link to={`/telegram/evidence?name=${j.account_id}&batch=${encodeURIComponent(j.acquisition_id)}`}>查看封存批次 →</Link>}</div></article>)}
+    {!shown.length&&!shownSync.length&&!shownRetention.length&&<p className="tg-empty">{data?'当前筛选下没有任务。选择“全部记录”可查看已完成任务。':'正在读取任务…'}</p>}{shown.length>limit&&<button className="tg-action" onClick={()=>setLimit(n=>n+30)}>查看更多任务（还有 {shown.length-limit} 项）</button>}</div>
+    <p className="tg-footnote">暂停同步后可从已保存位置继续；“按原范围重试”会创建新任务和批次，原文件保留。任务结束不代表远端历史完整，需核对取得范围与失败项目。</p>
+  </section>
+}

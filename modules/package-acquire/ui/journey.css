@@ -1,0 +1,99 @@
+/* Self-contained guided acquisition flow, also used when embedded in the toolkit. */
+.workspace-content { max-width:1320px; }
+.hero { min-height:170px; margin-bottom:24px; }
+.hero-copy { padding-block:24px; }
+.hero h1 { font-size:28px; line-height:1.5; }
+.hero h1 br { display:none; }
+.hero-copy>p { margin-top:10px; }
+.hero-tags { margin-top:14px; }
+.hero-scene { min-height:180px; max-height:200px; }
+.hero-art { height:100%; width:100%; top:0; right:0; object-fit:contain; }
+.acquire-tools { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:0 0 20px; scroll-margin-top:24px; }
+.acquire-tools>span { color:#7887a0; font-size:13px; }
+.acquire-tools .actions { gap:12px; }
+.acquire-tools button { min-height:40px; padding:8px 16px; }
+.acquire-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:26px; }
+.acquire-steps button { min-height:70px; padding:14px 20px; background:#f0f2f9; border:1px solid transparent; justify-content:flex-start; gap:14px; color:#929bb0; }
+.acquire-steps button:disabled { opacity:1; color:#a0a9ba; }
+.acquire-steps button>span { display:grid; place-items:center; width:30px; height:30px; flex:none; background:#fff; border:1px solid #e6e8f2; border-radius:50%; font-size:11px; }
+.acquire-steps button>b { font-size:13px; font-weight:500; }
+.acquire-steps button.is-past { color:#5f8090; background:#eff6f7; }
+.acquire-steps button[aria-current=step] { color:#6956b7; background:#f1edfc; border-color:#d5cbf4; }
+.acquire-steps button[aria-current=step]>span { background:#7b69c8; border-color:#7b69c8; color:#fff; }
+.composer { padding:32px; }
+.composer .section-head { align-items:flex-start; margin-bottom:28px; gap:16px; }
+.composer h2 { font-size:22px; font-weight:600; margin-top:9px; }
+.acquire-kicker { color:#8c7eb5; font-size:11px; letter-spacing:1px; }
+.acquire-description { font-size:13px; color:#8390a6; line-height:1.9; margin-top:10px; }
+.composer label { font-size:13px; }
+.composer .url-field { margin-top:12px; }
+.composer #url { font-size:14px; padding-block:18px; }
+.link-kinds { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+.link-kinds span { font-size:11px; color:#8291a8; background:#f6f8fc; border-radius:5px; padding:4px 10px; }
+.acquire-next { margin-top:34px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid #edf0f6; padding-top:24px; }
+.acquire-next>span { font-size:12px; color:#8b95aa; }
+.acquire-next .primary { min-width:145px; min-height:46px; }
+.entry-summary { display:flex; gap:18px; padding:18px; background:#f7f8fc; border:1px solid #eceef5; border-radius:10px; margin-bottom:26px; }
+.entry-summary>span { color:#8591a7; white-space:nowrap; font-size:12px; }
+.entry-summary>code { overflow-wrap:anywhere; font-size:12px; line-height:1.8; }
+.composer .platform-select { display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.composer .platform-select>label { display:block; }
+.composer #platform { min-height:46px; width:min(100%,360px); padding:10px 14px; font-size:14px; }
+.acquire-options { border-block:1px solid #edf0f6; margin-top:28px; padding:18px 0; }
+.composer summary { color:#7b6ba7; cursor:pointer; font-size:13px; }
+.composer summary:focus-visible { outline:2px solid #baa9e2; outline-offset:5px; }
+.composer .auto-option { margin:22px 0 0; padding:0; gap:12px; align-items:flex-start; }
+.auto-option input { margin-top:5px; width:16px; height:16px; }
+.auto-option small { display:block; margin-top:8px; line-height:1.8; color:#8591a7; font-size:12px; }
+.composer .storagebar { margin:20px 0 0; padding:16px; border-radius:8px; align-items:flex-start; gap:10px; }
+.composer .storagebar code { overflow-wrap:anywhere; white-space:normal; min-width:0; }
+.composer .scope-note { margin:14px 0 0; }
+.acquire-mode { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px; margin-top:28px; }
+.acquire-mode>span { font-size:13px; color:#6e7f98; }
+.acquire-mode small { display:block; margin-top:7px; color:#919bb0; font-size:12px; }
+.acquire-mode .actions { gap:14px; }
+.acquire-mode button { min-height:46px; padding-inline:24px; }
+.manual-browser { margin-top:28px; }
+.manual-browser summary { font-size:12px; color:#8793aa; }
+.manual-browser .browser-entry { margin:16px 0 0; padding:18px; gap:20px; }
+.browser-entry p { font-size:12px; color:#8793aa; }
+.acquire-status { display:flex; align-items:center; gap:20px; padding:24px; background:linear-gradient(110deg,#f0edfc,#edf8f9); border:1px solid #e1ddef; border-radius:12px; }
+.acquire-status>span { display:grid; place-items:center; width:42px; height:42px; flex:none; border-radius:12px; background:white; color:#8971c4; font-size:22px; }
+.acquire-status h2 { font-size:18px; }
+.acquire-status p { font-size:13px; color:#7a879e; margin-top:8px; line-height:1.8; }
+.acquire-status[data-state=attention],.acquire-status[data-state=waiting] { background:#fffaf1; border-color:#eee1c9; }
+.acquire-status[data-state=saved] { background:#eff8f6; border-color:#d8ebe5; }
+.taskbar { margin:26px 0 18px; align-items:flex-start; gap:20px; }
+.taskbar>div:first-child { min-width:0; }
+.taskbar #taskSub { overflow-wrap:anywhere; }
+.result-card { padding:26px; }
+.resultgrid { gap:22px; }
+.package { padding:24px; min-width:0; }
+.acquire-finished { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-top:24px; }
+.acquire-finished p { color:#8994a9; font-size:12px; }
+.acquire-finished button { min-height:44px; flex:none; }
+.history-card { margin-top:0; padding:30px; }
+.history-card .acquire-description { margin:-8px 0 22px; }
+body:not([data-acquire-step=input]) .hero { display:none; }
+.foot { margin-top:28px; }
+@media(max-width:760px) {
+ .workspace-content { padding:20px 16px; }
+ .acquire-tools { flex-wrap:wrap; }
+ .acquire-tools>span { width:100%; }
+ .acquire-steps { gap:6px; }
+ .acquire-steps button { padding:12px 4px; gap:8px; flex-direction:column; }
+ .acquire-steps button>b { font-size:12px; }
+ .composer,.history-card,.result-card { padding:22px; }
+ .composer h2 { font-size:20px; }
+ .acquire-mode { align-items:stretch; }
+ .acquire-mode .actions { width:100%; }
+ .acquire-mode button { flex:1; padding-inline:12px; }
+ .entry-summary,.acquire-finished { flex-direction:column; align-items:stretch; }
+ .acquire-next { flex-wrap:wrap; }
+ .hero { min-height:150px; }
+ .hero h1 { font-size:24px; }
+ .hero-scene { display:none; }
+ .taskbar { flex-direction:column; }
+ .acquire-status { padding:20px; }
+ .resultgrid { grid-template-columns:1fr; }
+}

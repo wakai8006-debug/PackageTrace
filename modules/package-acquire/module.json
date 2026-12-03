@@ -1,0 +1,2 @@
+{"moduleId":"package.acquire","version":"0.3.1-alpha.1","hostApi":1,"moduleApi":1,"ui":"ui/index.html","runtime":"runtime/PackageAcquire.Worker.exe","desktopBrowser":"desktop/PackageAcquire.Browser.Wpf.dll","platforms":["win-x64"],"requiredBusinessModules":[],"scope":"static-http-and-interactive-browser-preview","storageSchema":"alpha-v1"}
+

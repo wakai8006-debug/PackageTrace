@@ -1,0 +1,3 @@
+/* PackageTrace inspector layout in the embedded Chromium/WebView2 host. */
+#main { top: calc(var(--undocked-title-area-height) + var(--tab-bar-height)); }
+#tab-bar { z-index: 2; }

@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>包迹 · 手机取证</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="mirror.css"><script defer src="app.js"></script><script defer src="mirror.js"></script><link rel="stylesheet" href="chat.css"><script defer src="chat.js"></script><link rel="stylesheet" href="sources.css"><script defer src="sources.js"></script><link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script><script defer src="help.js"></script><link rel="stylesheet" href="journey.css"><script defer src="journey.js"></script></head><body data-journey="device">
+<header><div><span class="eyebrow">MOBILE FORENSICS</span><h1>让长聊天，自动逐页留下。</h1><p>连接画面与翻页控制，自动拖动、逐页保存并关联录像。</p></div><div class="header-art" aria-hidden="true"><div class="phone"><span></span><i></i><i></i><i></i><b>▧</b></div><div class="artifact">PNG<small>原始截图</small></div><div class="artifact second">MP4<small>屏幕录制</small></div></div></header>
+<main><div id="notice" role="status" class="notice hidden"></div><nav class="journey-steps" aria-label="手机采集步骤">
+<button data-journey-step="device" aria-current="step"><span>1</span><b>识别手机</b></button>
+<button data-journey-step="setup"><span>2</span><b>确认画面</b></button>
+<button data-journey-step="work"><span>3</span><b>开始采集</b></button>
+<button data-journey-step="review"><span>4</span><b>查看结果</b></button>
+</nav>
+<section class="connection card"><div class="connection-copy"><span class="indicator" id="connectedDot"></span><div><strong id="deviceLabel">连接你的设备</strong><small id="connectionHint">开启 USB 调试，并在手机上确认此电脑</small></div></div><select id="device" aria-label="选择设备或投屏来源"><option value="">尚未选择设备</option></select><button id="refreshDevices">刷新设备</button><button id="sourceToggle">选择其它手机类型</button><button id="settingsToggle" class="text">高级连接设置</button></section>
+<section id="journeyDevice" class="card journey-card">
+  <span class="eyebrow">连接与识别</span><h2 id="journeyDeviceTitle">先连接需要采集的手机</h2>
+  <p id="journeyDeviceHint">插入数据线后自动检测。请保持手机解锁，并确认手机上的连接授权。</p>
+  <div id="journeyIdentity" class="journey-identity hidden"></div>
+  <div class="journey-actions"><button id="journeyUseDevice" class="primary" disabled>下一步 · 确认画面</button><button type="button" data-capture-help="android" id="journeyDeviceHelp">查看连接教程</button></div>
+  <details id="journeyFallback"><summary>未识别到？选择手机类型，按步骤接入</summary>
+    <div class="journey-platforms">
+      <button data-device-path="android"><span>USB</span><b>Android / 兼容鸿蒙</b><small>开启 USB 调试，授权后自动识别</small></button>
+      <button data-device-path="ios"><span>iOS</span><b>iPhone / iPad</b><small>引导连接投屏与自动翻页组件</small></button>
+      <button data-device-path="harmony-next"><span>HM</span><b>纯鸿蒙 / NEXT</b><small>引导连接投屏与 HDC 控制</small></button>
+    </div><p class="muted">未建立设备连接时，不能仅凭品牌或窗口名称确定型号。iPhone / 纯鸿蒙目前需确认类型，再按引导接入。</p>
+  </details>
+</section>
+<section id="journeySetup" class="journey-setup hidden">
+  <div class="journey-heading"><div><span class="eyebrow">确认画面</span><h2 id="journeySetupTitle">确认这就是目标手机</h2><p id="journeySetupHint">点击“开始投屏”，核对电脑画面与目标手机一致。此步骤只预览，不保存证据。</p></div><button id="journeyConnectionHelp" data-capture-help="android">连接教程</button></div>
+  <div id="journeyMirrorMount"></div>
+  <div class="journey-actions"><button id="journeyBackDevice">上一步 · 选择手机</button><button id="journeyContinue" class="primary" disabled>画面正确 · 选择采集方式</button></div>
+</section>
+<div id="journeyWorkIntro" class="journey-heading hidden"><div><span class="eyebrow">按当前设备能力展示</span><h2>选择这次要保存的内容</h2><p id="journeyWorkHint">长聊天、截图录屏或应用导出，选择一项开始。</p></div><button id="journeyReconnect" class="text">查看连接</button></div>
+<section id="sourceSetup" class="card hidden" aria-label="跨平台画面接入">
+<div class="section-title"><h2>接入手机投屏窗口</h2><span class="pill">电脑采集 · 外部画面来源</span></div>
+<p class="source-intro">将手机画面投到电脑，再选择对应窗口。截图、录像、重点标记与聊天阅读包均在本机生成。自动翻页还需连接下面的控制通道；仅接入画面时只能手动翻页。</p>
+<div class="source-fields"><label>手机平台（人工标注）<select id="sourcePlatform"><option value="ios">iPhone / iPad</option><option value="harmony-next">HarmonyOS NEXT / 纯鸿蒙</option><option value="harmony-adb">支持 ADB 的鸿蒙</option><option value="android">Android · 外部投屏</option></select></label><label>型号<input id="sourceModel" maxlength="160" placeholder="例如 iPhone 16 / HUAWEI Pura 80"></label><label>系统版本<input id="sourceVersion" maxlength="160" placeholder="在手机关于页面核对"></label><label>设备编号 / 序列号<input id="sourceIdentifier" maxlength="160" placeholder="人工核对后填写，可暂留空"></label><label>投屏软件名称<input id="sourceSoftware" maxlength="160" placeholder="填写当前使用的投屏软件"></label></div>
+<p id="sourceGuide" class="source-guide" role="status"></p>
+<div class="source-automation"><h3>自动翻页控制</h3><p class="muted">画面连接用于保存，控制连接用于拖动手机。两者需对应同一台已授权设备。</p><button type="button" class="guide-help-inline" data-capture-help="current">查看这类手机要装什么、开哪些设置</button>
+<label>控制方式<select id="sourceAutomation"><option value="ios-wda">iPhone · WDA 控制组件</option><option value="harmony-hdc">纯鸿蒙 · HDC / UITest</option><option value="none">仅保存画面（不能自动翻页）</option></select></label>
+<div id="sourceWda"><label>本机 WDA 地址<input id="sourceWdaUrl" value="http://127.0.0.1:8100" placeholder="http://127.0.0.1:8100"></label><p class="muted">需先在 iPhone 上运行已签名的 WDA，并将端口转发到此电脑。本工具连接后发送翻页手势；不会自动安装组件或绕过设备授权。</p></div>
+<div id="sourceHdc" class="hidden"><label>HDC 程序<input id="sourceHdcPath" placeholder="DevEco / 设备 SDK 中 hdc.exe 的完整路径"></label><label>已授权设备编号<input id="sourceHdcTarget" placeholder="hdc list targets 中的设备编号"></label><div class="source-crop-fields"><label>屏幕宽<input id="sourceHdcWidth" type="number" min="100" max="8192" placeholder="像素"></label><label>屏幕高<input id="sourceHdcHeight" type="number" min="100" max="8192" placeholder="像素"></label></div><p class="muted">按当前方向填写手机屏幕分辨率。会检查指定设备和 UITest 滑动命令；只有该机型开放此能力时才可自动翻页。</p></div>
+<label id="sourceControlConfirmLabel" class="checkbox"><input id="sourceControlConfirm" type="checkbox">我已核对控制设备和投屏画面是同一台手机，当前方向与整屏选区一致</label>
+</div>
+<div class="source-steps"><span>1　完成手机投屏</span><span>2　选择窗口并框选整屏</span><span>3　连接控制并试翻一页</span></div>
+<div class="inline source-window-row"><select id="sourceWindow" aria-label="投屏窗口"><option value="">请先读取窗口列表</option></select><button id="sourceRefresh">读取窗口列表</button><button id="sourcePreview">预览与框选</button></div>
+<div id="sourceCropPanel" class="hidden"><p class="muted">拖动框选完整手机屏幕，排除电脑窗口边框与工具栏。选区不拉伸；宽高对齐偶数像素，请核对边缘。窗口大小变化后必须重新框选。</p><div class="source-preview"><canvas id="sourceCanvas" aria-label="拖动框选完整手机画面" tabindex="0"></canvas></div>
+<div class="source-crop-fields"><label>X<input id="sourceX" type="number" min="0"></label><label>Y<input id="sourceY" type="number" min="0"></label><label>宽<input id="sourceW" type="number" min="32" step="2"></label><label>高<input id="sourceH" type="number" min="32" step="2"></label><button id="sourceWhole">选择整个窗口</button><span id="sourceSize" class="muted"></span></div>
+<label class="checkbox"><input id="sourceConfirm" type="checkbox">我已核对选区包含完整手机屏幕，画面与上述设备相符</label><div class="inline"><button id="sourceConnect" class="primary">连接画面与翻页控制</button><span class="muted">设备身份由人工填写；只采集所选窗口，不会自动改录桌面。</span></div></div>
+<div id="sourceMessage" class="muted" role="status"></div>
+<details class="source-limits"><summary>支持范围与取证注意事项</summary><p>支持 ADB 的鸿蒙可关闭此面板，直接在设备列表连接。纯鸿蒙的 HDC 与 Android ADB 不同；本版尚未实现原生 HDC 投屏。iPhone 可通过可用的 AirPlay 接收端或其他投屏软件提供窗口；本程序未内置 AirPlay 接收器，也不要求越狱。</p><p>外部窗口画面由电脑重新编码，保留选区、窗口尺寸、人工设备资料与采集来源。请先保存设备关于页和 App 资料页。投屏软件自身显示旧画面、选错设备、锁屏黑屏或隐私遮罩无法由本工具可靠判断，需要人工核对。</p><p>关闭本工具预览仍会采集；请保持原投屏窗口正常打开、不要最小化或调整尺寸。当前不采集音频，不支持锁屏解锁、文件系统或聊天数据库提取；不能将屏幕采集等同于完整手机取证。</p></details>
+</section>
+<div class="guide-launch-row"><button type="button" id="journeyGeneralHelp" data-capture-help="android">安装与设置教程</button></div>
+<p id="sourceCapabilityHint" class="source-capabilities" role="status"></p>
+<section id="settings" class="card hidden"><label>ADB 路径<input id="adbPath" placeholder="留空使用内置 ADB，也可填写自定义 adb.exe 完整路径"></label><div class="inline"><button id="saveSettings" class="primary">保存设置</button><span class="muted">自动复用电脑已有的 ADB 连接；没有可用连接时启用内置 ADB。</span></div><p class="muted">首次连接需在手机上确认 USB 调试授权。填写自定义 ADB 路径后使用独立连接；共享连接的操作需要 Android 7 或更新版本。</p><p class="muted" id="dataRoot"></p></section>
+<section id="recordBanner" class="card inline hidden" role="status" style="margin-bottom:18px"><span class="indicator connected"></span><div style="flex:1"><strong>电脑录屏进行中</strong><p id="recordBannerText" class="muted" style="margin:5px 0 0"></p></div><button id="endRecording" class="primary">结束录制并保存</button></section>
+<section id="chatBanner" class="card hidden" role="status"><div><strong id="chatBannerTitle">聊天采集中</strong><span id="chatBannerText"></span></div><button id="chatReturn">返回采集</button><button id="chatEnd" class="primary">结束并整理</button></section><nav class="tabs" aria-label="手机取证功能"><button data-tab="chat" class="active">聊天采集</button><button data-tab="chatReview">会话记录</button><button data-tab="capture">截图与录屏</button><button data-tab="apps">应用导出</button><button data-tab="history">采集记录</button></nav>
+
+<section id="chat" class="tab-panel">
+  <details class="card chat-setup"><summary>会话资料 · 可稍后补填</summary><div class="section-title"><h2>这次采集的会话</h2><span class="muted">整屏逐页保留 · 过程录像 · 无需拼图</span></div>
+    <div class="chat-fields"><label>案件 / 事项<input id="chatCase" maxlength="160" placeholder="可稍后补填"></label><label>App 名称 / 包名<input id="chatApp" maxlength="160" placeholder="操作者填写"></label><label>会话标题<input id="chatTitle" maxlength="160" placeholder="例如：客服要求再次充值"></label><label>对方账号 / 群信息<input id="chatPeer" maxlength="160" placeholder="可先保存对方资料页"></label></div>
+  </details>
+  <div class="chat-workspace"><div id="chatMirrorMount"></div><aside class="card chat-tools">
+    <div class="section-title"><h2>聊天采集</h2><span class="pill" id="chatState">待开始</span></div>
+    <p class="muted">开始后同时保存过程录像。每页独立保存，重复内容也保留。</p><button type="button" class="text guide-help-inline" data-capture-help="workflow">不会自动翻页？看 5 步教程</button><button id="chatStart" class="primary full">开始聊天采集</button>
+    <button id="chatPage" class="full" disabled>保存当前页</button>
+    <label>重点 / 上下文<select id="chatMarkLabel"><option>重点内容</option><option>对方资料</option><option>本人账号</option><option>App 来源</option><option>诱导充值</option><option>收款账号</option><option>提现受阻</option><option>付款详情</option><option>采集起点</option><option>采集终点</option></select></label>
+    <label>备注<input id="chatMarkNote" maxlength="1000" placeholder="可选：记录为何关注此处"></label><button id="chatMark" class="full" disabled>保存此页并标记</button>
+    <details class="chat-auto"><summary>自动翻页采集</summary>
+      <label>采集方式<select id="chatMode"><option value="boundary">不知道页数 · 自动检查边界</option><option value="fixed">按指定次数翻页</option></select></label>
+      <label>采集方向<select id="chatDirection"><option value="down">查看更早消息</option><option value="up">查看更新消息</option></select></label>
+      <label>等待加载<select id="chatSpeed"><option value="normal">普通</option><option value="slow">慢速</option></select></label>
+      <label><span id="chatLimitLabel">本轮安全上限（翻页次数）</span><input id="chatLimit" type="number" min="1" max="1000" value="1000"></label>
+      <p id="chatModeHint" class="muted">无需填写总页数。无移动时等待加载；已观察到有效移动后，连续 3 次无移动才提示疑似边界。达到上限可再继续一轮。</p>
+      <label>聊天区上边界（画面 %）<input id="chatRegionTop" type="number" min="5" max="65" value="15"></label><label>聊天区下边界（画面 %）<input id="chatRegionBottom" type="number" min="35" max="95" value="85"></label>
+      <p class="muted">框选聊天内容，避开标题、输入框和动画。自动判断仅作提示；首尾与衔接仍需核对，每次会话最多保存 3000 张原图。</p>
+      <p id="chatControlStatus" class="muted" role="status">连接设备后检查翻页能力。</p>
+      <div id="chatBoundary" class="chat-boundary" role="status" aria-live="polite"><strong id="chatBoundaryTitle">尚未判断边界</strong><p id="chatBoundaryText">开始翻页后，显示内容移动与边界检查结果。</p></div>
+      <button id="chatTestScroll" class="full" disabled>试翻一页 · 保存前后画面</button><button id="chatAuto" class="full" disabled>开始自动翻页</button><button id="chatPause" class="full" disabled>暂停翻页 · 录像继续</button>
+    </details>
+    <div id="chatProgress" class="chat-progress" role="status">请选择设备，打开需要采集的聊天。</div><div id="chatRecentMarks" class="chat-marks"></div>
+  </aside></div>
+</section>
+<section id="chatReview" class="tab-panel hidden"><div class="chat-review-layout"><aside class="card"><div class="section-title"><h2>会话记录</h2><button id="chatRefresh" class="text">刷新</button></div><div id="chatSessions" class="chat-sessions"></div></aside><section class="card chat-reader">
+  <div class="section-title"><h2 id="chatReadTitle">选择一次采集</h2><button id="chatEdit" class="text" disabled>补充信息</button><button id="chatOpenFolder" disabled>打开存储文件夹</button><button id="chatExport" disabled>导出阅读包 ZIP</button></div><p id="chatReadMeta" class="muted"></p><p id="chatFolderStatus" class="muted hidden" role="status"></p><p class="muted">页图来自投屏视频；以下时间为采集时间。采集结束不代表完整聊天已取得。</p>
+  <div class="chat-reader-nav"><button id="chatPrev" disabled>上一页</button><select id="chatPageSelect" aria-label="选择采集页"></select><button id="chatNext" disabled>下一页</button><label class="checkbox"><input id="chatFold" type="checkbox">折叠疑似重复页</label></div>
+  <div class="chat-evidence"><div><img id="chatReadImage" class="hidden" alt="独立整屏采集页"><p id="chatPageInfo" class="muted"></p><div id="chatPageIssues" class="notice hidden"></div><input id="chatReviewNote" maxlength="1000" placeholder="人工核对备注" aria-label="人工核对备注"><button id="chatPageReviewed" disabled>标记此页已核对</button></div><aside><h2>关联录像</h2><video id="chatReadVideo" controls preload="metadata"></video><p id="chatVideoInfo" class="muted">会话结束后可定位到录像片段。</p><h2>重点与上下文</h2><div id="chatReadMarks" class="chat-marks"></div></aside></div>
+  <details class="chat-events"><summary>采集过程与缺口</summary><div id="chatEvents"></div></details>
+</section></div></section>
+<div id="capture" class="tab-panel hidden"><div class="capture-grid"><section class="card controls"><div class="section-title"><span class="step">01</span><h2>选择采集方式</h2></div><div class="modes"><button data-kind="screenshot" class="selected"><b>单张截图</b><small>投屏画面 · 电脑保存</small></button><button data-kind="scroll"><b>自动滚屏</b><small>连续截图 · 自动去重</small></button><button data-kind="longshot"><b>长图拼接</b><small>原图保留 · 分段拼接</small></button><button data-kind="record"><b>电脑录屏</b><small>本地 MP4 · 手动结束</small></button></div>
+<div id="scrollOptions" class="options hidden"><label>最多检查屏数<input id="count" type="number" value="30" min="1" max="300"></label><label>间隔（秒）<input id="interval" type="number" value="1.2" min="0.4" max="15" step="0.1"></label><label>滑动方向<select id="direction"><option value="up">向上滑动（看后文）</option><option value="down">向下滑动（看前文）</option></select></label><label>重复停止阈值<input id="duplicateLimit" type="number" value="3" min="1" max="10"></label><label>顶部裁剪（像素）<input id="cropTop" type="number" value="0" min="0" max="1500"></label><label>底部裁剪（像素）<input id="cropBottom" type="number" value="0" min="0" max="1500"></label><label>滑动比例<input id="swipeRatio" type="number" value="0.65" min="0.1" max="0.85" step="0.05"></label><label>长图每段张数<input id="segment" type="number" value="12" min="2" max="30"></label></div>
+<div id="recordOptions" class="hidden"><input id="duration" type="hidden" value="0"><p class="muted">持续录制到手动结束。关闭预览或切换模块不会停止；画面旋转、重连或每 5 分钟会保存新片段。起始会保留最近关键帧组。当前录制不含音频。</p></div>
+<p class="hint" id="modeHint">从投屏视频保存画面；无需在手机上启动截图或录屏。</p><button id="start" class="primary full">开始采集</button></section>
+<section class="card mirror" id="mirrorPanel" aria-label="实时手机画面">
+<div class="section-title"><span class="step">02</span><h2>实时手机画面</h2><span class="pill" id="mirrorState" role="status">未投屏</span><button id="mirrorExpand" class="text" title="放大实时画面" aria-label="放大实时画面">放大</button></div>
+<div class="mirror-toolbar"><label class="quality-label">清晰度<select id="mirrorQuality"><option value="720">流畅 · 720</option><option value="1280" selected>均衡 · 1280</option><option value="1920">清晰 · 1920</option></select></label><label class="display-size-label">画面大小<select id="mirrorDisplaySize" title="仅调整显示大小，不改变采集分辨率"><option value="standard">标准</option><option value="large" selected>大</option><option value="extra">超大</option></select></label><button id="mirrorStart" class="primary">开始投屏</button><button id="mirrorStop" class="hidden">断开</button></div>
+<div class="mirror-body" id="mirrorBody"><div class="mirror-stage" id="mirrorStage"><canvas id="mirrorCanvas" width="1" height="1" tabindex="0" aria-label="手机实时画面，点击、拖动和滚轮操作手机；聚焦后可使用键盘" class="hidden"></canvas><div id="mirrorEmpty" class="mirror-empty"><svg viewBox="0 0 48 64" width="43" height="60" fill="none" aria-hidden="true"><rect x="7" y="3" width="34" height="58" rx="8" stroke="currentColor" stroke-width="2"/><path d="M19 9h10M22 54h4M17 31l5 5 10-13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>把手机带到电脑上</b><p>选择已授权设备，再点击“开始投屏”</p></div></div><aside class="mirror-actions" aria-label="投屏操作">
+<div class="mirror-meta"><span id="mirrorDetail">实时预览不会自动保存为证据文件</span><label class="checkbox"><input id="mirrorControl" type="checkbox" checked>允许电脑操作</label></div>
+<div class="phone-keys" aria-label="手机快捷键">
+<div class="phone-key-group"><span>页面导航</span><div><button data-phone-key="back" disabled>返回</button><button data-phone-key="home" disabled>主页</button><button class="phone-key-wide" data-phone-key="recent" disabled>最近应用</button></div></div>
+<div class="phone-key-group"><span>音量与方向</span><div><button data-phone-key="volumeDown" disabled aria-label="降低手机音量">音量 −</button><button data-phone-key="volumeUp" disabled aria-label="提高手机音量">音量 +</button><button class="phone-key-wide" id="mirrorRotate" disabled>旋转画面</button></div></div>
+<div class="phone-key-group" id="mirrorPowerGroup"><span>手机屏幕</span><div><button id="mirrorScreenOff" disabled>手机熄屏</button><button id="mirrorScreenOn" disabled>手机亮屏</button></div></div>
+</div>
+<button id="chatInputToggle" class="text chat-input-toggle" aria-expanded="false">展开文字输入</button><div class="mirror-text"><input id="mirrorText" placeholder="输入手机文字" maxlength="2000" aria-label="发送到手机的文字"><button id="mirrorSend" disabled>粘贴到手机</button></div><p class="mirror-hint" id="mirrorHint">熄屏采集请使用“手机熄屏”，直接按电源键可能锁屏。画面按手机原比例显示，支持点击、拖动和滚轮；键盘操作前先点击画面。自动滚屏采集时暂停手动控制。</p></aside></div>
+</section></div><div class="saved-results"><section class="card preview"><div class="section-title"><span class="step">03</span><h2>已保存的采集结果</h2><span id="jobState" class="pill">待开始</span></div><div id="preview" class="preview-area"><div class="empty-icon">▧</div><b>从一张屏幕开始</b><p>采集后在此预览，文件自动保存到本地。</p></div><div class="progress-row"><span id="progressText">未开始采集</span><button id="stop" class="danger hidden">停止并保存</button><button id="export" disabled>导出证据 ZIP</button></div></section></div></div>
+<section id="apps" class="card tab-panel hidden"><div class="section-title"><h2>设备应用</h2><span class="muted">支持 base.apk 与 split APK 一起导出</span></div><div class="inline toolbar"><input id="appFilter" placeholder="搜索包名" aria-label="搜索应用包名"><label class="checkbox"><input id="systemApps" type="checkbox">包含系统应用</label><button id="loadApps">读取列表</button><button id="exportApps" class="primary">导出选中应用</button></div><div class="app-summary"><label class="checkbox"><input id="selectAll" type="checkbox">全选当前筛选结果</label><span id="selectionCount" class="muted">已选 0 个</span></div><div id="appList" class="empty">选择设备后点击“读取列表”。</div></section>
+<section id="history" class="card tab-panel hidden"><div class="section-title"><h2>采集记录</h2><button id="refreshJobs" class="text">刷新</button></div><div id="jobs" class="empty">正在读取本地记录…</div></section>
+<details id="artifactPanel" class="card hidden" style="margin-top:18px"><summary>本次采集的文件与日志</summary><div class="section-title"><h2>当前任务文件</h2><button id="viewLog" class="text">查看活动记录</button></div><div id="artifactList"></div><pre id="activityLog" class="hidden" style="white-space:pre-wrap;color:#8490a8;font-size:11px;line-height:1.8"></pre></details>
+<footer><span id="storageLabel">本地独立模块</span><span>采集文件保存在本机 · 按步骤完成与核对</span></footer></main>
+<dialog id="captureHelp" class="guide-help-dialog" aria-labelledby="captureHelpTitle"><div class="guide-help-bar"><div><h2 id="captureHelpTitle">手机接入 · 安装与设置教程</h2><p>离线可用 · 关闭教程返回原位置，任务继续运行</p></div><button id="captureHelpClose" type="button" autofocus>关闭教程</button></div><div id="captureHelpBody" class="guide-help-body"></div></dialog>
+<dialog id="uninstallDialog"><h2>卸载应用</h2><p>此操作会从选中手机移除应用及其本地数据。</p><code id="uninstallPackage"></code><label>输入完整包名确认<input id="confirmPackage" autocomplete="off"></label><div class="inline"><button id="cancelUninstall">取消</button><button id="confirmUninstall" class="danger">确认卸载</button></div></dialog>
+<dialog id="chatMetadata"><h2>补充会话信息</h2><p class="muted">信息由操作者填写，修订留在过程记录中。</p><div class="chat-fields"><label>案件 / 事项<input id="chatMetaCase" maxlength="160"></label><label>App 名称 / 包名<input id="chatMetaApp" maxlength="160"></label><label>会话标题<input id="chatMetaTitle" maxlength="160"></label><label>对方账号 / 群信息<input id="chatMetaPeer" maxlength="160"></label></div><div class="inline"><button id="chatMetaCancel">取消</button><button id="chatMetaSave" class="primary">保存信息</button></div></dialog>
+<dialog id="chatManageDialog" aria-labelledby="chatManageTitle" aria-describedby="chatManageHint">
+  <h2 id="chatManageTitle">重命名会话</h2><p id="chatManageTarget"></p><p id="chatManageHint" class="muted"></p>
+  <label id="chatRenameField">会话名称<input id="chatRenameInput" maxlength="160" autocomplete="off"></label>
+  <p id="chatManageError" class="hidden" role="alert"></p>
+  <div class="inline"><button id="chatManageCancel" autofocus>取消</button><button id="chatManageSave" class="primary">保存名称</button></div>
+</dialog></body></html>

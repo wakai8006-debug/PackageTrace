@@ -1,0 +1,21 @@
+{
+  "moduleId": "network.forensics",
+  "displayName": "网络取证",
+  "version": "0.3.6-alpha.1",
+  "hostApi": 1,
+  "transport": "local-http-stdio-v1",
+  "entry": "runtime/NetworkForensics.Worker.exe",
+  "ui": "ui/index.html",
+  "dataIsolation": "module",
+  "capabilities": [
+    "http-https-proxy",
+    "capture-sessions",
+    "har-export",
+    "pcap-capture",
+    "process-tls-capture",
+    "ios-diagnostics",
+    "web-inspector",
+    "device-management",
+    "evidence-manifest"
+  ]
+}

@@ -1,0 +1,58 @@
+'use strict';
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const requests=new Map(), taskEntries=new Map();let health=null,current=null,selected=null,view='packages',polling=false,toastTimer,creating=false;
+const names={queued:'排队中',running:'进行中',browser_queued:'等待自动浏览',browser_running:'自动浏览中',awaiting_user:'等待选择',completed:'已保存',partial:'部分完成',failed:'未完成',cancelled:'已取消',interrupted:'已中断',needs_browser:'需要浏览器',web_clip:'网页快捷方式',profile:'设备描述文件',platform_mismatch:'格式不匹配',invalid_package:'不是有效安装包',http_error:'服务器拒绝',too_large:'超过限额',limit:'链路达到上限'};
+const size=n=>n==null?'未知':n>=1048576?(n/1048576).toFixed(1)+' MB':n>=1024?(n/1024).toFixed(1)+' KB':n+' B';
+if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embedded-preview');
+if(new URLSearchParams(location.search).get('desktop')==='1')document.body.classList.add('desktop-host');
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!$('dialog').open){e.preventDefault();$('newTask').click();}});
+function selectNav(href){document.querySelectorAll('.nav-item').forEach(a=>{const active=a.getAttribute('href')===href;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+document.querySelectorAll('.nav-item').forEach(a=>a.addEventListener('click',()=>selectNav(a.getAttribute('href'))));
+selectNav('#new-task');
+if(!window.chrome?.webview){$('autoBrowser').checked=false;$('autoBrowser').disabled=true;$('autoBrowserHint').textContent='自动浏览需要桌面 EXE';}if(window.chrome?.webview)window.chrome.webview.addEventListener('message',e=>{const r=e.data;if(r.event==='browser.error'){toast(r.message);return;}if(r.event==='browser.taskCreated'){selected=r.taskId;current=null;setTab('packages');window.packageJourney?.loading(r.taskId);refresh().catch(e=>toast(e.message));return;}const p=requests.get(r.requestId);if(!p)return;requests.delete(r.requestId);clearTimeout(p.timer);r.ok?p.resolve(r.result):p.reject(new Error(r.error?.message||'引擎处理失败'));});
+async function api(type,payload={}){
+ const message={apiVersion:1,requestId:crypto.randomUUID(),type,payload};
+ if(window.chrome?.webview)return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{requests.delete(message.requestId);reject(new Error('引擎响应超时'));},35000);requests.set(message.requestId,{resolve,reject,timer});window.chrome.webview.postMessage(message);});
+ if(location.hostname==='127.0.0.1'){
+  const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-PackageTrace-Preview':'1'},body:JSON.stringify(message),signal:AbortSignal.timeout(35000)});
+  if(!response.ok)throw new Error('测试宿主连接失败');const r=await response.json();if(!r.ok)throw new Error(r.error?.message||'引擎失败');return r.result;
+ }
+ throw new Error('未连接模块运行端，请从 Windows EXE 启动。');
+}
+function toast(message){$('toast').textContent=message;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),4500);}
+function modal(title,body){$('dialogTitle').textContent=title;$('dialogBody').textContent=body;$('dialog').showModal();}
+$('closeDialog').onclick=()=>$('dialog').close();
+function setTab(tab){view=tab;for(const name of ['packages','chain']){$('tab-'+name).setAttribute('aria-selected',String(name===tab));$('panel-'+name).classList.toggle('hidden',name!==tab);}}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab);};
+document.querySelector('.tabs').onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();setTab(e.key==='Home'?'packages':e.key==='End'?'chain':view==='packages'?'chain':'packages');$('tab-'+view).focus();}};
+function render(task){
+ current=task;$('taskTitle').textContent='任务 · '+(names[task.state]||'未完成');$('taskSub').textContent=task.input;$('report').disabled=false;$('cancelTask').classList.toggle('hidden',!['queued','running','awaiting_user'].includes(task.state));
+ $('panel-packages').innerHTML='<div class="resultgrid"'+(task.branches.length===1?' style="grid-template-columns:1fr"':'')+'>'+task.branches.map(b=>{
+  const a=b.artifact,ios=b.platform==='ios',pending=b.platform==='browser',m=a?.metadata;
+  return `<article class="package ${ios?'ios-package':''}"><header><div class="platform"><span class="icon ${ios?'ios':''}">${pending?'FILE':ios?'IPA':'APK'}</span><div><h3>${pending?'浏览器文件':ios?'iOS':'Android'}</h3><p>${b.browserFileId&&task.browserFallback?'自动浏览下载':task.mode==='browser'?'原会话下载':ios?'iPhone 网页配置':'Android 网页配置'}</p></div></div><span class="status ${b.state==='completed'?'':b.state==='awaiting_user'?'wait':'candidate'}">${esc(names[b.state]||'未完成')}</span></header><p class="branch-message">${esc(b.message)}</p>${b.state==='running'?`<div class="branch-progress">已接收 ${size(b.bytes)}${b.total?' / '+size(b.total):' · 总大小未知'}</div>`:''}${a?`<dl><dt>包内名称</dt><dd>${esc(m.name||'未解析到名称')}</dd><dt>${ios?'Bundle ID':'包名'}</dt><dd><code>${esc(m.identifier||'未知')}</code></dd><dt>版本 / 大小</dt><dd>${esc(m.version||'未知')} / ${size(a.bytes)}</dd><dt>SHA-256</dt><dd><code>${esc(a.sha256)}</code></dd></dl><div class="actions"><button data-action="locate" data-platform="${b.platform}">打开所在目录</button><button data-action="source">查看来源</button></div>`:''}${b.state==='needs_browser'?`<div class="actions"><button data-action="browser" data-platform="${b.platform}">在浏览器继续</button></div>`:''}${b.candidates.map(c=>`<button class="candidate-button" data-action="choose" data-platform="${b.platform}" data-candidate="${esc(c.id)}">${esc(c.label)}<code>${esc(c.url)}</code></button>`).join('')}</article>`;
+ }).join('')+'</div><div class="summary">标识来自包内读取；未验证签名、软件安全性或能否安装。</div>';
+ $('panel-chain').innerHTML=task.branches.map(b=>`<div class="chain-group"><h3>${b.platform==='browser'?'浏览器':b.platform==='ios'?'iOS':'Android'} 来源记录</h3>${b.evidence.map((e,i)=>`<div class="step"><div class="bullet"><span>${i+1}</span></div><div class="stepbody"><b>${esc(e.kind)}</b><p><code>${esc(e.url)}</code></p><p>${esc(e.detail)}</p><p>${esc(new Date(e.time).toLocaleString())}</p></div></div>`).join('')||'<p class="muted">尚无来源事件。</p>'}</div>`).join('');
+ window.packageJourney?.update(task);
+}
+async function refresh(){if(polling)return;polling=true;try{const list=await api('tasks.list');$('historyCount').textContent=list.length;$('connection').className='connection-chip connected';$('connection').textContent='本地引擎已连接';$('historyList').innerHTML=list.length?list.map(t=>`<button class="history-row" data-task="${esc(t.id)}"><span class="history-entry">${esc(t.input)}${['failed','partial'].includes(t.state)?`<span class="history-reason">${esc([...new Set(t.branches.filter(b=>b.state!=='completed').map(b=>(b.platform==='ios'?'iOS':'Android')+'：'+b.message))].join('；'))}</span>`:''}</span><span>${esc(names[t.state]||'未完成')}</span><small>${esc(new Date(t.created).toLocaleString())}</small></button>`).join(''):'还没有任务记录。';if(selected){const id=selected;const task=list.find(t=>t.id===id)||await api('tasks.get',{taskId:id});if(selected===id&&(!current||current.updated!==task.updated))render(task);}window.packageJourney?.history(list);}catch(e){$('connection').textContent='引擎连接中断';$('connection').className='connection-chip disconnected';throw e;}finally{polling=false;}}
+async function begin(mode){if(creating||!health)return;const url=$('url').value.trim();if(!url){$('inputError').textContent='请输入下载页面或文件地址';$('inputError').classList.remove('hidden');$('url').focus();return;}creating=true;window.packageJourney?.busy();$('inspect').disabled=true;$('acquire').disabled=true;try{const task=await api('tasks.create',{url,platform:$('platform').value,mode,commandId:crypto.randomUUID(),browserFallback:!!window.chrome?.webview&&$('autoBrowser').checked});taskEntries.set(task.id,url);if(taskEntries.size>100)taskEntries.delete(taskEntries.keys().next().value);selected=task.id;render(task);window.packageJourney?.opened(task);setTab('packages');$('inputError').classList.add('hidden');await refresh();}catch(e){$('inputError').textContent=e.message;$('inputError').classList.remove('hidden');toast(e.message);}finally{creating=false;window.packageJourney?.busy();$('inspect').disabled=false;$('acquire').disabled=false;}}
+$('acquire').onclick=()=>begin('acquire');$('inspect').onclick=()=>begin('inspect');$('url').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();window.packageJourney?.next();}};$('url').oninput=()=>$('inputError').classList.add('hidden');
+async function openTask(id){try{const task=await api('tasks.get',{taskId:id});selected=id;render(task);setTab('packages');window.packageJourney?.opened(task);}catch(e){toast(e.message);}}
+$('historyList').onclick=e=>{const b=e.target.closest('[data-task]');if(b)openTask(b.dataset.task);};
+$('panel-packages').onclick=async e=>{const b=e.target.closest('[data-action]');if(!b||!selected)return;b.disabled=true;try{if(b.dataset.action==='browser'){await continueBrowser(b.dataset.platform);return;}if(b.dataset.action==='source'){setTab('chain');return;}if(b.dataset.action==='choose'){render(await api('tasks.choose',{taskId:selected,platform:b.dataset.platform,candidateId:b.dataset.candidate}));}if(b.dataset.action==='locate'){const r=await api('artifacts.locate',{taskId:selected,platform:b.dataset.platform});modal('已保存的文件',r.path+(window.chrome?.webview?'\n已在资源管理器中定位。':'\n测试浏览器不操作系统资源管理器。'));}await refresh();}catch(e){toast(e.message);}finally{b.disabled=false;}};
+$('cancelTask').onclick=async()=>{try{render(await api('tasks.cancel',{taskId:selected}));}catch(e){toast(e.message);}};
+$('report').onclick=async()=>{try{const r=await api('reports.export',{taskId:selected});modal('脱敏报告已导出',r.path+'\n查询参数、Cookie 和本机对象路径不进入报告。\n网址路径与站点元数据仍保留，分享前请检查其中是否包含敏感内容。');}catch(e){toast(e.message);}};
+$('newTask').onclick=()=>{selectNav('#new-task');$('url').focus();$('url').select();$('new-task').scrollIntoView({block:'center'});};$('refresh').onclick=()=>refresh().catch(e=>toast(e.message));
+async function openBrowser(e){e?.preventDefault();selectNav('#new-task');if(!window.chrome?.webview){modal('请从桌面端打开','内置浏览器使用 Windows WebView2，需要启动新版 PackageTrace.exe。此网页预览没有桌面浏览器能力。');return;}try{const resume=e?.currentTarget?.id==='browserNav';await api('browser.open',{url:resume?'':$('url').value.trim(),platform:resume?'':$('platform').value==='ios'?'ios':'android'});}catch(e){toast(e.message);}}
+$('browserNav').onclick=openBrowser;$('openBrowser').onclick=openBrowser;
+async function continueBrowser(platform){
+ if(!window.chrome?.webview){modal('需要桌面浏览器','请打开新版 EXE 使用自动浏览或手动接手。');return;}
+ const original=taskEntries.get(selected)||(current?.input&&!current.input.includes('?')?current.input:null);
+ if(!original){modal('请重新粘贴完整入口','历史记录已隐藏网址参数，无法恢复原始下载链接。请在输入框重新粘贴原链接，再点击开始获取。');return;}
+ await api('browser.open',{url:original,platform});
+}
+$('environment').onclick=()=>modal('模块运行环境',health?`模块：${health.moduleId}\n引擎版本：${health.version}\n引擎：${health.engine}\n文件库：${health.library}\n\n限制：\n${health.limitations.join('\n')}`:'引擎未连接。请从完整的 Windows 发行包启动。');
+(async()=>{try{health=await api('health');$('connection').textContent='本地引擎已连接';$('library').textContent=health.library;$('inspect').disabled=false;$('acquire').disabled=false;await refresh();setInterval(()=>refresh().catch(()=>{}),1000);}catch(e){$('connection').textContent='引擎未连接';$('inputError').textContent=e.message;$('inputError').classList.remove('hidden');}})();
+
+
+

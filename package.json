@@ -1,0 +1,13 @@
+{
+  "name": "packagetrace-source",
+  "private": true,
+  "version": "0.10.0-alpha.1",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "test:inspector": "node tests/network-full-inspector.test.cjs",
+    "test:autopage": "node tests/auto-page.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.59.1"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "origin": "User-owned APK_FX source, adapted for local desktop use",
+  "imported": "2026-09-30",
+  "files": [
+    {
+      "source": "apkfx/telegram_mgr.py",
+      "destination": "engine/apkfx/telegram_mgr.py",
+      "sha256": "efed1d96557659ade1d50329d21c971c54c87ffee77045670175a8c9dc50d8ed"
+    },
+    {
+      "source": "apkfx/tg_service.py",
+      "destination": "engine/apkfx/tg_service.py",
+      "sha256": "e87b46b344edc598695d181b3ede84f4fdf2782de7217536a79e0ae58e03dfd4"
+    },
+    {
+      "source": "apkfx/tg_requirements.py",
+      "destination": "engine/apkfx/tg_requirements.py",
+      "sha256": "1472f249fcf22b0739ba1d2edba6f67ed408bab373da67153a873638d542322f"
+    },
+    {
+      "source": "apkfx/evidence_signing.py",
+      "destination": "engine/apkfx/evidence_signing.py",
+      "sha256": "9f2e7f1dc34b8b791ebe8d06fc639fd809b0390af20eb74b27edafe2e4f44ec3"
+    },
+    {
+      "source": "apkfx/path_picker.py",
+      "destination": "engine/apkfx/path_picker.py",
+      "sha256": "8f1543edcb0709b0b1f96c0da487765be99255dd2e5b7838787cd4a9731c6e9b"
+    },
+    {
+      "source": "web-next/src/pages/TelegramManager.tsx",
+      "destination": "frontend/src/pages/TelegramManager.tsx",
+      "sha256": "c9733cb33c84c3e1b5cd276c8da034b5c5d39979f926488a6aece68a143620ba"
+    },
+    {
+      "source": "web-next/src/pages/TelegramData.tsx",
+      "destination": "frontend/src/pages/TelegramData.tsx",
+      "sha256": "503e42e0624fd7b22f720356a0b28dca2ae71dae94af9e936ef5d14c6ca32b12"
+    },
+    {
+      "source": "web-next/src/lib/utils.ts",
+      "destination": "frontend/src/lib/utils.ts",
+      "sha256": "744a3b847fe46b05edb6eba35528022a5b1cd3e46c68fb40e9d2c1ec0af42072"
+    },
+    {
+      "source": "web-next/src/components/ui/card.tsx",
+      "destination": "frontend/src/components/ui/card.tsx",
+      "sha256": "7779b8cca1883fe9a68cfe360368a17c2d573109f08190ab24c153e08ea93511"
+    },
+    {
+      "source": "web-next/src/components/ui/button.tsx",
+      "destination": "frontend/src/components/ui/button.tsx",
+      "sha256": "68be5f87f236df87559d076ffec5e0052a3c16a862936828a450c2fd1227a0af"
+    },
+    {
+      "source": "web-next/src/components/ui/badge.tsx",
+      "destination": "frontend/src/components/ui/badge.tsx",
+      "sha256": "c0d3b48b5e87a1f956106432ccc6846665976b38a5b88ce9808155f1759e12b8"
+    },
+    {
+      "source": "web-next/src/assets/telegram-tgme-pattern.svg",
+      "destination": "frontend/src/assets/telegram-tgme-pattern.svg",
+      "sha256": "118add53487c02aaf5b5ab9f69380fa06717deb10492e14aaa487e3c62806ad4"
+    },
+    {
+      "source": "web-next/src/assets/telegram-tgme-pattern.SOURCE.md",
+      "destination": "frontend/src/assets/telegram-tgme-pattern.SOURCE.md",
+      "sha256": "3711ee619d9313f593cb3b4c508e90f0e727b583dfb5ce11f987e26248b2c17a"
+    },
+    {
+      "source": "web-next/tailwind.config.js",
+      "destination": "frontend/tailwind.config.js",
+      "sha256": "31a19077738416b7b5f3a4011bd9f3f49bad9c02d127d74398a996efa63092c8"
+    },
+    {
+      "source": "tests/test_telegram_manager.py",
+      "destination": "tests/test_telegram_manager.py",
+      "sha256": "9e9a234d869a1e8a5b750ae4dd4ead54e8231d1ba3204104bc7bd481477f8f28"
+    }
+  ],
+  "note": "Source only. Local adaptation; no accounts, sessions, keys or evidence copied."
+}

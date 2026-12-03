@@ -1,0 +1,31 @@
+{
+  "moduleId": "mobile.forensics",
+  "displayName": "手机取证",
+  "version": "0.10.3-alpha.1",
+  "hostApi": 1,
+  "transport": "local-http-stdio-v1",
+  "entry": "runtime/MobileForensics.Worker.exe",
+  "ui": "ui/index.html",
+  "dataIsolation": "module",
+  "capabilities": [
+    "android-devices",
+    "screenshots",
+    "scroll-capture",
+    "longshot",
+    "screenrecord",
+    "app-export",
+    "app-uninstall",
+    "evidence-export",
+    "scrcpy-mirroring",
+    "device-control",
+    "chat-capture",
+    "conversation-review",
+    "offline-chat-export",
+    "window-mirroring-capture",
+    "manual-device-provenance",
+    "capability-gated-sources",
+    "wda-scroll-control",
+    "hdc-scroll-control",
+    "trial-gated-auto-scroll"
+  ]
+}
